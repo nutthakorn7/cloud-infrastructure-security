@@ -283,6 +283,30 @@ WEEK7_PLAIN = (
 )
 
 
+# Plain-language add-on for Week 08 (original wording; no AWS Academy material).
+# Slide 3 poses the Local 04 Q3 question, a review pointer and a method card; the answers stay in the teacher notes.
+WEEK8_PLAIN = (
+    ('PLAIN WORDS', 'Replication in plain words', (
+        ('Think of', 'Replication = a second copy', 'S3 can copy objects from one bucket to another, for example in another Region. The copy is a separate object.'),
+        ('New writes', 'The rule watches new objects', 'Once a replication rule is active, S3 copies new objects and new versions that match the rule. It does not copy what was already there.'),
+        ('Old data', 'Old objects need a separate step', 'S3 Batch Replication is a separate job. Run it to copy objects that existed before the rule. Check its report to see what worked.')),
+     'The rule covers new writes. Old objects need a Batch Replication job.',
+     "TEACHER NOTE (plain-language add-on for Week 08, supports S3 supplement slide 4 and Local 04). Say 'live replication' for the ongoing rule: it applies to new objects and new versions created after the replication configuration is added and that match the rule. Objects that already existed are not copied by the rule; S3 Batch Replication is the separate job for them (it can also be used to retry failed copies; the job report shows what succeeded). It is not automatic or guaranteed. The worksheet says 'cross-region replication (CRR)' for the same idea; if a student's AWS page uses other words, mark the substance. Replication in the usual setup also needs versioning on both buckets; do not go further than the lab README references. Own wording; no AWS Academy slides copied."),
+    ('PLAIN WORDS', 'A copy is not instant', (
+        ('Timing', 'Replication takes time', 'S3 copies objects in the background. A successful upload to the source does not mean the copy is already at the destination.'),
+        ('Status', 'Check the status', 'On the original object in the source bucket: PENDING = still waiting, COMPLETED = copied, FAILED = not copied.'),
+        ('Why it varies', 'It depends', 'Copy time can depend on which two Regions you use and on how large the object is. Large objects can take longer.')),
+     'Ask two things: is the object covered, and has its copy arrived?',
+     "TEACHER NOTE. This slide teaches replication timing, which the S3 supplement slide 4 does not: replication is asynchronous, so a successful source upload does not prove the replica exists at that instant (the object can still be PENDING, and replication can fail). The status values on the original object in the source bucket are PENDING, COMPLETED and FAILED; the copy at the destination normally shows REPLICA (S3 documentation: Getting replication status information; Troubleshooting replication). Most replicas arrive within minutes, but timing can depend on the Region pair and the object size, and large objects can take hours. Do not say that a longer distance is always slower. This is the idea behind one of the four Part 2a passages, so teach the general point only; do not read the worksheet passages aloud and do not say which variant it belongs to. Keep Part 2b and the viva on pre-existing objects (coverage), which is slide 1 of this add-on."),
+    ('CHECK YOURSELF', 'Questions for Local 04', (
+        ('Question 3', 'Replication and data', 'Your bucket has two years of objects. You turn on replication. Is it all in the other Region tomorrow? What would you do?'),
+        ('Review', 'Questions 1, 2 and 4', 'Versioning, lifecycle rules and turning versioning off. Read your Week 07 answers again.'),
+        ('Everyone', 'Check a claim', 'A confident text about AWS can still be wrong. Find the sentence on the AWS page that proves or disproves it.')),
+     'Your own words, no answers here. Work on your assigned Part only.',
+     "TEACHER NOTE. The slide poses the question and a method only; model answers are in this note, not on the slide, so Local 04 Part 1 Q3 stays an assessed answer. Model answer Q3: no. By default live replication only copies objects created or modified after the replication configuration is added; it does not copy the two years of existing objects, however long they wait. To get the old objects into the destination, run a separate one-time S3 Batch Replication job. Accept answers in Thai or English; mark the reasoning, not the length. Part 2b (AIR-Sec) asks the same idea in plain English for a parent; Part 2c is the viva. The 'Check a claim' card is the method for Part 2a: students check their own variant against the AWS references in the lab README, and must not describe another student's variant."),
+)
+
+
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     shape.fill.solid()
@@ -430,6 +454,14 @@ def build_week(week):
 
     if number == 7:
         for section, title, cards, message, note in WEEK7_PLAIN:
+            slide = base(prs, week, section, title, len(prs.slides) + 1)
+            for i, (kicker, headline, body) in enumerate(cards):
+                card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
+            band(slide, message)
+            slide.notes_slide.notes_text_frame.text = note
+
+    if number == 8:
+        for section, title, cards, message, note in WEEK8_PLAIN:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
