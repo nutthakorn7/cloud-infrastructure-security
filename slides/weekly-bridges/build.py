@@ -259,6 +259,30 @@ WEEK6_PLAIN = (
 )
 
 
+# Plain-language add-on for Week 07 (original wording; no AWS Academy material).
+# Slide 3 poses the Local 04 Q1, Q2 and Q4 questions only; the answers stay in the teacher notes.
+WEEK7_PLAIN = (
+    ('PLAIN WORDS', 'What does RDS do for you?', (
+        ('AWS looks after', 'Most routine server work', 'Hardware, the operating system and the database software are mostly run by AWS.'),
+        ('You look after', 'Your data and who can reach it', 'Your tables and data, user permissions, and the network rules such as the security group.'),
+        ('Why it matters', 'Managed is not magic', 'AWS cannot know who should reach your database. You must restrict access to the people and apps that need it.')),
+     'In Lab 5, say which tasks AWS already did and which ones are yours.',
+     'TEACHER NOTE (plain-language add-on for Week 07, supports the AWS Lab 5 RDS discussion and the shared responsibility idea from Week 01-02). Amazon RDS is a managed relational database service. AWS does most of the routine work for the underlying server: hardware, the operating system and installing and patching the database engine (patching follows maintenance windows and settings). The customer still designs the data, controls who can connect and what they can do, and sets the network rules (for example whether the database is reachable from the internet), and chooses backup and recovery settings. Do not claim that backups or security are automatic in every case: they depend on the settings. Public reachability is not by itself a mistake (RDS can serve trusted clients over the internet); the point is that the customer decides and restricts who may connect. Own wording; no AWS Academy slides copied.'),
+    ('PLAIN WORDS', 'S3 versioning in plain words', (
+        ('Think of', 'Versioning = a history', 'With versioning on, S3 keeps each version of an object as a full copy, not just the latest.'),
+        ('Same name', 'A new upload adds a version', 'Uploading under an existing key makes a new current version. Older versions stay as noncurrent versions.'),
+        ('A delete', 'A plain delete adds a marker', 'A plain delete hides the object behind a delete marker. The stored versions are not erased.')),
+     "Key = the object's name. Version ID = S3's label for one version; it does not show the order.",
+     "TEACHER NOTE. Words to teach: bucket, object, key (the object's name), version ID (an opaque identifier for one version, not a sequence number), current version, noncurrent version, delete marker. With versioning on, S3 stores each version as a complete object (no differences are stored). A PUT to an existing key creates a new current version and the previous one becomes noncurrent. A DELETE without a version ID adds a delete marker as the current version, so an ordinary request behaves as if the object were deleted; the older versions are kept and can still be retrieved by version ID. Do not tell students here how to recover an overwritten object or what suspending does: those are Local 04 Q1 and Q4."),
+    ('CHECK YOURSELF', 'Three questions for Local 04', (
+        ('Question 1', 'An overwrite', 'Versioning is on and someone overwrites a file. What happens to the old data? How do you get it back?'),
+        ('Question 2', 'A 30-day rule', 'A lifecycle rule changes the storage class after 30 days. What happens to current and noncurrent versions?'),
+        ('Question 4', 'Turning it off', 'Can the bucket go back to unversioned? What can you change it to, and what happens to the versions?')),
+     'Your own words, no answers here. Question 3 (replication) comes in Week 08.',
+     "TEACHER NOTE. The slide poses the questions only; the model answers are in this note, not on the slide, so Local 04 Part 1 Q1, Q2 and Q4 stay assessed answers (the worksheet's Q3, replication, is taught in Week 08; Q4 is labelled Question 4 on the slide to match the worksheet). Model answers: Q1 the old data is still there as a noncurrent version; it can be retrieved by its version ID, for example by copying that version to the same key so it becomes the current version, or by permanently deleting the mistaken current version by its version ID (an ordinary delete only adds a delete marker); without versioning the overwrite replaces the old data and it is lost. Q2 a lifecycle rule has separate actions: one transitions current versions and a different action transitions noncurrent versions, so it is two actions; a rule that names only one of them leaves the other versions where they are. The two clocks differ: a current version's age is counted from when it was created, a noncurrent version's age from when it became noncurrent. The question describes the rule only loosely, so also accept an answer that says the result depends on which actions the rule actually has. Q4 once versioning has been enabled the bucket cannot go back to unversioned; the only other state is suspended, which stops S3 keeping a separate version for every upload: new uploads use a null version ID and can overwrite that null version, while existing non-null versions remain (and keep their storage cost), so it is not a real undo. Accept answers in Thai or English; mark the reasoning, not the length."),
+)
+
+
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     shape.fill.solid()
@@ -398,6 +422,14 @@ def build_week(week):
 
     if number == 6:
         for section, title, cards, message, note in WEEK6_PLAIN:
+            slide = base(prs, week, section, title, len(prs.slides) + 1)
+            for i, (kicker, headline, body) in enumerate(cards):
+                card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
+            band(slide, message)
+            slide.notes_slide.notes_text_frame.text = note
+
+    if number == 7:
+        for section, title, cards, message, note in WEEK7_PLAIN:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
