@@ -118,19 +118,26 @@ the move of these two lessons still goes in the OSF amendment, with the dose not
 in Classroom opens with the Part each room does.
 
 **The term has 18 Tuesdays, not 20 (owner decision, 2026-11-01).** Both rooms' calendar runs
-3 Nov 2026–2 Mar 2027 with no gaps, so the planned Weeks 19–20 fold into Weeks 17–18: Local 09 is
-due Mon 1 Mar 2027 and Local 10 closes Mon 8 Mar 2027, with their local parts done outside class,
-and the course closes in the Week 18 class. Late work for Local 09 also stops at Mon 8 Mar 2027
-23:59 (owner, 2026-11-01). Its automatic "Close submissions after due date" option is off so
-students can use the late window; the scheduled task closes submissions at the final cutoff after
-checking its state. Late-work vivas after the last class are arranged outside class. Block 2 is
-therefore 8 meetings (Weeks 11–18) against Block 1's 10; include this dose imbalance in the
-protocol review. The institutional syllabus
-still plans 20 weeks (2,000 minutes); class time is now 18 × 100 minutes.
+3 Nov 2026–2 Mar 2027, so the planned Weeks 19–20 fold into Weeks 17–18, with the local parts of
+Local 09 and Local 10 done outside class, and the course closes in the last class. Late-work vivas
+after the last class are arranged outside class. The institutional syllabus still plans 20 weeks
+(2,000 minutes).
 
-**Time reduction (owner decision, 2026-11-11).** Deliver the course in those 18 meetings;
-do not add two make-up classes or present the after-class Local work as 200 supervised minutes.
-Week 17 uses 10 minutes of briefing, 75 minutes for AWS Lab 6.1, and 15 minutes for
+**Schedule change (owner decision, 2026-12-15).** There is no class on Tue 29 Dec 2026 or Tue
+5 Jan 2027 (midterm period; the written midterm is Mon 28 Dec 2026). Week 09 meets Tue 12 Jan 2027.
+Week 10 has no meeting: Cloud Foundations completion and its Course Assessment are homework.
+Weeks 11–16 move one week later (19 Jan–23 Feb 2027). Weeks 17 and 18 merge into the last class on
+Tue 2 Mar 2027, which runs AWS Lab 7.1 and starts Local 10; Security Module 6, AWS Lab 6.1 and
+Local 09 become homework released on 23 Feb. Local due dates (Mon 23:59): Local 04 4 Jan,
+05 18 Jan, 06 1 Feb, 07 15 Feb, 08 1 Mar, 09 8 Mar, 10 8 Mar. Local 09 now closes at its due time
+with no late window ("Close submissions after due date" is on), like Local 10. Class time falls to
+16 × 100 minutes: Block 1 has 9 meetings (Weeks 1–9) and Block 2 has 7 (Weeks 11–16 and 2 Mar),
+so include this dose imbalance in the protocol review.
+
+**Time reduction (owner decision, 2026-11-11).** Deliver the course in the scheduled meetings;
+do not add make-up classes or present the after-class Local work as supervised minutes.
+Since 2026-12-15 the Week 17 plan below is homework, not a class, and the Week 18 plan runs on
+Tue 2 Mar 2027. Week 17 uses 10 minutes of briefing, 75 minutes for AWS Lab 6.1, and 15 minutes for
 event/alert verification and debrief. After class, students study Security Module 8,
 complete its Course Assessment by the course's 2 March 2027 deadline shown in Classroom,
 and spend about 45–60 minutes on Local 09. The accessible AWS Academy teaching view did not

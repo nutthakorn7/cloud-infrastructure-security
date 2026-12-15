@@ -132,7 +132,7 @@ students to answer the Week 08 questions during Week 07.
   and §8 item 1. This lesson moved block on 2026-10-31, so older notes may still say Block 2; the
   worksheet's opening line was corrected to Block 1 on 2026-11-04.
 - Keep the Week 07 worksheet link and the Week 08 Local04 Assignment in Classroom; state the arm
-  for each section in writing. The Assignment opens in Week 08 and is due 28 Dec 2026, 23:59.
+  for each section in writing. The Assignment opens in Week 08 and is due Mon 4 Jan 2027, 23:59 (moved on 2026-12-15 off the midterm day, 28 Dec).
 - Have the lab README's References list to hand — the AWS S3 user-guide pages on what live
   replication covers, on S3 Batch Replication, on retaining multiple versions with S3 Versioning,
   and on lifecycle configuration elements. Those are the authoritative sources a correction has to

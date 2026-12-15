@@ -109,7 +109,7 @@ its configured maximum. That makes the interesting question not "where is the fl
 | 0:37–0:45 | **Week 09: compare and stop** | Check that the fixed fleet did not scale like the vulnerable one, record the responses, and run `docker compose down` before leaving | Complete trace; local containers stopped |
 | 0:45–0:50 | **Week 10: worksheet 2b — EiPE** | Explain why an API key alone and "just add more instances" are insufficient, in 3–4 short sentences a nontechnical reader can follow | Written answer |
 | 0:50–0:53 | **Week 10: worksheet 2c — blast radius** | One valid key leaks: state the maximum accepted calls before cutoff and why that bounds damage | Written answer |
-| 0:53–0:55 | **Week 10: submit** | Fill in the Local05 Answer Sheet copy in Classroom and Turn in by 11 Jan 2027, 23:59; no PDF | Submission |
+| 0:53–0:55 | **Week 10: submit** | Fill in the Local05 Answer Sheet copy in Classroom and Turn in by 18 Jan 2027, 23:59; no PDF | Submission |
 
 **Checks for understanding**
 - After 2a(i), cold-call: *"nothing crashed and no error was returned — so what exactly did the
@@ -133,7 +133,10 @@ Thai or English), no container, no flag
 - 0:10–0:20 — instructor demonstrates the anonymous hammer on the projector so the concept is
   concrete; students do not run containers in this arm.
 - 0:20–0:45 in Week 09 — students start Q1–Q5.
-- Week 10 — finish and submit the Local05 Answer Sheet by 11 Jan 2027, 23:59.
+- Week 10 — finish and submit the Local05 Answer Sheet by 18 Jan 2027, 23:59.
+
+**Schedule change (2026-12-15):** Week 09 meets Tue 12 Jan 2027 and Week 10 has no class meeting,
+so every "Week 10" step above is done at home before the 18 Jan due time.
 
 Marking is on the writing itself; there is no AI-resilience layer and no flag in this arm.
 
