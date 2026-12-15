@@ -10,7 +10,7 @@ This local NACL simulation is an original follow-up, not a copy of Academy conte
 | Week 13 | Cloud Security Foundations Module 4 and Lab 4.1, Securing VPC Resources by Using Security Groups |
 | Week 14 | Local NACL workshop, then Local 07 submission |
 | Local 07 arms | C5R1: Part 2 AIR-Sec; C5R2: Part 1 Conventional |
-| Due | Monday 8 February 2027, 23:59 Bangkok time, Week 14 Classroom Assignment |
+| Due | Monday 15 February 2027, 23:59 Bangkok time, Week 14 Classroom Assignment (schedule change 2026-12-15) |
 | Score | 7 points: Technical 6 + Interdisciplinary 1 within Local Coursework |
 | Submission | Local07 Answer Sheet copied for each student in Classroom |
 

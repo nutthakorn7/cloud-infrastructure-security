@@ -1,6 +1,11 @@
 # Lesson Plan — Lesson 7 (2nd topic): CloudTrail + CloudWatch + EventBridge Monitoring
 
-> **Current delivery policy (2026-11-11):** Week 17's 100-minute class is AWS Academy
+> **Schedule change (2026-12-15):** there is no Week 17 class meeting. AWS Academy Module 6,
+> Lab 6.1 and Local 09 are homework released on Tue 23 Feb 2027; Local 09 is due and closes
+> Mon 8 Mar 2027 at 23:59 with no late window. The in-class timings below are kept as a guide
+> for the homework.
+>
+> **Delivery policy (2026-11-11):** Week 17's 100-minute class is AWS Academy
 > Module 6 and Lab 6.1. Local 09 follows outside class. C5R2 completes Part 1 without
 > Docker; C5R1 completes Part 2 using the public Docker lab on each student's machine.
 > No personal `.env` or per-student flag is distributed. The marker is shared and earns
@@ -16,7 +21,7 @@ material is reproduced here; the bridge and simulation are described in our own 
 | **Attaches to (AWS lesson)** | AWS Academy Cloud Security Foundations Module 6 and Lab 6.1, *Monitoring and Alerting with CloudTrail and CloudWatch*. The lab covers CloudTrail delivery, SNS subscription, an EventBridge rule for security-group changes, a CloudWatch metric filter/alarm, and Logs Insights. The local failed-login case is a separate transfer exercise. |
 | **Kind** | HYBRID — small Docker lab for the aggregation-key concept; EventBridge/SNS subscription mechanics stay conceptual (`course-plan.md`) |
 | **Block** | 2 |
-| **Delivery** | Week 17 class: 10-minute briefing, 75-minute AWS lab, 15-minute debrief. Local 09: 45–60 minutes outside class after the AWS lab, due Mon 1 Mar 2027 at 23:59. |
+| **Delivery** | Week 17 class: 10-minute briefing, 75-minute AWS lab, 15-minute debrief. Local 09: 45–60 minutes outside class after the AWS lab, due and closing Mon 8 Mar 2027 at 23:59 (since 2026-12-15 the whole lesson is homework from 23 Feb). |
 | **Lab folder** | `labs/lesson07b-cloudtrail-monitoring` |
 | **Slides** | Original [Week 17 course bridge](../../slides/weekly-bridges/output/Week17_Cloud_Course_Bridge.pptx); AWS Module 6 slides remain primary |
 | **Analogous bug class** | CWE-778 (Insufficient Logging) **adjacent** / detective-control logic error — "the control exists and runs, but its aggregation key silently excludes the real attack shape" (lab README) |

@@ -99,7 +99,7 @@ smaller demonstrable exploit plus conceptual material; CONCEPTUAL = analysis wit
 | 5 | S3 static hosting + Lambda/SNS — public-write bucket policy | LAB | 1 | `labs/lesson05-s3-static-site-lambda-sns` | 2, 3 |
 | Lab 6 | Load balancing & auto-scaling under load | HYBRID | 1 | `labs/lesson06-load-balancing-autoscaling` | 2, 3 |
 | 7 | IAM privilege escalation — identity vs. resource policy evaluation | LAB | 2 | `labs/lesson07-iam-policy-evaluation` | 1, 2, 3 |
-| 7 (2nd topic) | Week 17 AWS Module 6/Lab 6.1 monitoring; local failed-login aggregation case after class | HYBRID | 2 | `labs/lesson07b-cloudtrail-monitoring` | 2, 3 |
+| 7 (2nd topic) | AWS Module 6/Lab 6.1 monitoring as homework from 23 Feb 2027 (no Week 17 meeting since 2026-12-15); local failed-login aggregation case after the lab | HYBRID | 2 | `labs/lesson07b-cloudtrail-monitoring` | 2, 3 |
 | 10 | VPC networking — subnets, NAT, security groups vs. network ACLs | HYBRID | 2 | `labs/lesson10-vpc-networking` | 2, 3 |
 | 11 | S3 SSE-KMS — envelope encryption and key-disable blast radius | CONCEPTUAL | 2 | `labs/lesson11-kms-envelope-encryption` | 1, 4 |
 | 13 | Weeks 7–8: Cloud Foundations Module 8/RDS lab, then Module 9; original S3 supplement for Local 04 versioning, lifecycle and replication (older “Cafe” challenge is not assigned) | CONCEPTUAL | 1 | `labs/lesson13-s3-versioning-lifecycle-replication` | 1, 4 |
@@ -112,10 +112,12 @@ Block 2 = Weeks 11–18 (the term has 18 meetings; the planned Weeks 19–20 fol
 2026-11-01), which puts Lesson 13 in Block 1 and Lesson 7 (IAM) in Block 2. Section A = C5R2,
 Section B = C5R1 (random draw, `course-plan.md`).
 
-The institutional syllabus still describes 20 × 100 minutes. The approved delivery calendar has
-18 × 100-minute Tuesday meetings, with no make-up meetings planned. Security Module 8 and its
-Course Assessment are outside-class Academy work; Local 09 and Local 10 each take about 45–60
-minutes outside class after Weeks 17 and 18. These activities are not counted as additional
+The institutional syllabus still describes 20 × 100 minutes. The approved delivery calendar had
+18 × 100-minute Tuesday meetings; after the 2026-12-15 schedule change it has 16 (no class on
+29 Dec 2026, 5 Jan 2027 or in Week 10, and Weeks 17–18 merged into 2 Mar 2027), with no make-up
+meetings planned. Security Module 8 and its
+Course Assessment are outside-class Academy work; Local 09 (homework from 23 Feb) and Local 10 (after the
+2 Mar class) each take about 45–60 minutes outside class. These activities are not counted as additional
 class minutes. See [course-plan.md](../course-plan.md) for the reduced-time delivery decision
 and final submission dates. The institutional workbook is read-only in this project.
 

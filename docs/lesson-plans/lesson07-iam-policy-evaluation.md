@@ -9,7 +9,7 @@ it does not reproduce Academy lab instructions.
 | Week 11 | Security Foundations Modules 1–2; instructor-led introduction to Module 3 policy and role concepts |
 | Week 12 | Module 3 and Lab 3.1, Using Resource-Based Policies to Secure an S3 Bucket |
 | Local 06 | C5R1: Part 2 AIR-Sec; C5R2: Part 1 Conventional |
-| Due | Monday 25 January 2027, 23:59 Bangkok time, in the Week 12 Classroom Assignment |
+| Due | Monday 1 February 2027, 23:59 Bangkok time, in the Week 12 Classroom Assignment (schedule change 2026-12-15) |
 | Score | 8 points within the 60-point Local Coursework category |
 | Submission | Local06 Answer Sheet, copied for each student in Classroom; no PDF required |
 
