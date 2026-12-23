@@ -31,8 +31,8 @@ BORDER = RGBColor(213, 220, 228)
 WHITE = RGBColor(255, 255, 255)
 
 # Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
-# Add Weeks 16-17 here, and their new due dates below, when each deck is rebuilt.
-CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9), 15: date(2027, 2, 16)}
+# Add Weeks 17-18 here, and their new due dates below, when each deck is rebuilt.
+CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9), 15: date(2027, 2, 16), 16: date(2027, 2, 23)}
 # Weeks with no class meeting: the footer shows this text instead of a class day.
 NO_CLASS = {10: "No class · homework 12–18 Jan 2027"}
 
@@ -115,11 +115,11 @@ WEEKS = [
         ("Data", "Use the key for a file in S3 and for the disk of a server."),
         ("Record", "Find who used the key in CloudTrail. Then turn the key off and see what changes.")),
         check="One file, two links: what happens when you open each one?", before="Open Module 5. Sign in to AWS Academy and check that Lab 5.1 opens.", during="Start Lab 5.1 as soon as you sit down. Write three short notes for each task.", after="Keep your notes for Local 08. Finish Lab 5.1 at home if you need more time."),
-    dict(n=16, title="Envelope encryption analysis", aws="CSF Module 5 recap · local workshop", practice="Data-key and key-access reasoning", local="Local 08 · C5R1 Part 2 / C5R2 Part 1", due="Local 08 due 22 Feb", concept=(
-        ("Data key", "Use a data key to encrypt the object data."),
-        ("KMS key", "Protect the data key with a KMS key and control its use."),
-        ("Access", "A later decrypt depends on policy and key state, not only stored ciphertext.")),
-        check="Why can ciphertext exist while decryption is unavailable?", before="Bring the Week 15 KMS lab notes; check which Local 08 Part your class does.", during="Trace encrypt, store and decrypt before answering your assigned Part.", after="Submit your assigned Local 08 Part with a reasoned key-state check."),
+    dict(n=16, title="Two kinds of keys: follow them", aws="Module 5 recap · no AWS lab this week", practice="Workshop · follow the keys", local="Local 08 · C5R1 Part 2 / C5R2 Part 1", due="Local 08 due Mon 1 Mar, 23:59", concept=(
+        ("Lock", "A data key locks the file."),
+        ("Protect", "The KMS key locks the data key. The KMS key stays inside AWS KMS."),
+        ("Open later", "In our example, S3 asks KMS every time it opens the file.")),
+        check="Follow the keys: where is each one after every step?", before="Bring your Lab 5.1 notes. C5R1: check the last digit of your student ID.", during="Act out the key steps in groups of three. Then start your Part of Local 08.", after="Turn in Local 08 by Mon 1 Mar. New homework: Module 6, Lab 6.1 and Local 09."),
     dict(n=17, title="Monitoring and alerting", aws="Cloud Security Foundations · Module 6", practice="Lab 6.1 · CloudTrail / CloudWatch (75 min)", local="Local 09 · C5R1 Part 2 / C5R2 Part 1", due="Local 09 due 1 Mar", concept=(
         ("Record", "CloudTrail records the relevant API change."),
         ("Detect", "EventBridge or a CloudWatch metric filter matches the event."),
@@ -152,11 +152,6 @@ SUPPLEMENTS = {
         ("Condition", "One more test", "The Allow works only if the condition also matches. Ask: who can pass this test?"),
         ("Safety switch", "Block Public Access", "S3 can block public access even when a bucket policy says Allow.")),
         "Read the whole statement: Principal, Action, Resource and Condition."),
-    16: ("SSE-KMS envelope and key states", (
-        ("Upload", "Two data-key copies", "S3 requests a data key, uses the plaintext copy for object encryption, and keeps the encrypted copy with the object."),
-        ("Read", "KMS on later read", "S3 discards the plaintext data key. In the worksheet's per-object SSE-KMS flow, a later read calls KMS to decrypt its stored copy."),
-        ("Key state", "Recover or lose access", "Disabled can be re-enabled; cancelled pending deletion leaves the key disabled; completed deletion is irreversible.")),
-        "Local 08 uses per-object SSE-KMS without S3 Bucket Keys; ciphertext alone is not enough."),
     17: ("Choose what the detector counts", (
         ("Pair", "IP + username", "A threshold on each pair can miss a spray that tries many usernames once from one IP."),
         ("Spray", "Group by source", "The local detector groups by source IP to see many usernames from the same origin."),
@@ -459,6 +454,29 @@ WEEK15_PLAIN = (
      "TEACHER NOTE. In this lab a failure can be the expected result, so ask what the task wanted first. CloudTrail Event history starts with the filter Read-only = false, which hides GenerateDataKey and Decrypt events. Turning a key off does not stop a server that is already running with its disk attached; the effect shows when AWS needs the key again. Turn the key on again only when the task says so. Do not schedule key deletion unless the lab page asks for it."),
 )
 
+# Week 16: words for the keys, a card activity, and how to check a sentence.
+# The full upload/read/key-state teaching is in the Week 16 workshop supplement.
+WEEK16_PLAIN = (
+    ('WORDS', 'Three things to keep apart', (
+        ('KMS key', 'The main key', 'It stays inside AWS KMS. You cannot download it. KMS uses it when S3 asks.'),
+        ('Data key', 'The working key', 'It locks and opens the data. KMS makes it and sends it to S3.'),
+        ('Locked data key', 'The same key, locked', 'A copy of the data key, locked with the KMS key. Only KMS can unlock it.')),
+     'AWS pages say "plaintext data key" for the open one and "encrypted data key" for the locked one.',
+     "TEACHER NOTE. This is the KMS key used in Lab 5.1: symmetric, made in KMS. The worksheet also says customer master key (CMK). That is the old name for a KMS key."),
+    ('PRACTICE', 'Follow the four cards', (
+        ('Make', 'Four paper cards', 'File, Data key, Locked data key, KMS key. Turn the File card over when it is locked.'),
+        ('Play', 'Three roles', 'One student is S3, one is KMS and one is the storage. Pass the cards step by step.'),
+        ('Stop and ask', 'After every step', 'Who has each card now? Which card goes in the bin? Who can open the file?')),
+     'Play it twice: first an upload. Then someone opens the file one week later.',
+     "TEACHER NOTE. The steps are in the instructor class script and in supplement slides 3 and 4. Let groups try the upload first, then show supplement slide 3. Rule of the game: the KMS key card never leaves the KMS student."),
+    ('LOCAL 08', 'How to check a sentence', (
+        ('Split', 'One idea at a time', 'A long sentence can hide a mistake. Cut it into short parts.'),
+        ('Ask', 'Which key? Who? When?', 'Which key is it about? Who has it? Is this an upload, or opening the file later?'),
+        ('Check', 'Find it in the AWS page', 'Look for the same step in the AWS page about SSE-KMS. Then decide.')),
+     'Try it: "At upload, KMS sends the KMS key to S3." Right or wrong? How do you know?',
+     "TEACHER NOTE. The practice sentence is not in the Local 08 worksheet. C5R1 uses this method on one passage; C5R2 uses it on their own answers. Do not go through the worksheet passages before the due date."),
+)
+
 
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
@@ -639,8 +657,8 @@ def build_week(week):
             band(slide, message)
             slide.notes_slide.notes_text_frame.text = note
 
-    if number in (12, 13, 14, 15):
-        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN, 15: WEEK15_PLAIN}[number]:
+    if number in (12, 13, 14, 15, 16):
+        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN, 15: WEEK15_PLAIN, 16: WEEK16_PLAIN}[number]:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
