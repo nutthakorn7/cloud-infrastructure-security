@@ -31,8 +31,8 @@ BORDER = RGBColor(213, 220, 228)
 WHITE = RGBColor(255, 255, 255)
 
 # Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
-# Add Weeks 13-17 here, and their new due dates below, when each deck is rebuilt.
-CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26)}
+# Add Weeks 14-17 here, and their new due dates below, when each deck is rebuilt.
+CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2)}
 # Weeks with no class meeting: the footer shows this text instead of a class day.
 NO_CLASS = {10: "No class · homework 12–18 Jan 2027"}
 
@@ -100,11 +100,11 @@ WEEKS = [
         ("Role", "First you take the role. After that, your requests come from the role."),
         ("Resource", "The policy on a bucket can also say Allow. If any policy says Deny, the answer is no.")),
         check="If the policy on your role says nothing about a bucket, can the bucket policy still say yes?", before="Open Module 3 and the Week 02 lab-entry guide. C5R1: start the Local 06 apps once at home.", during="Do Lab 3.1. For each try, note who asked and which policy decided.", after="Finish your Part of Local 06 and turn in the answer sheet."),
-    dict(n=13, title="VPC security controls", aws="Cloud Security Foundations · Module 4", practice="Lab 4.1 · security groups (90 min)", local="Local 07 preview · C5R1 Part 2 / C5R2 Part 1", due="Local 07 due 8 Feb", concept=(
-        ("Security group", "Apply instance-level traffic rules; return traffic is stateful."),
-        ("Network ACL", "Apply ordered subnet-level rules in both directions."),
-        ("Admin path", "Compare bastion access with Session Manager in the lab.")),
-        check="Which control is attached to the subnet, and which to the instance?", before="Open Module 4 and the lab before class; check console access.", during="Use 5 minutes to orient, 90 for the AWS lab and 5 to capture results.", after="Keep your lab notes; begin Local 07 in the Week 14 workshop."),
+    dict(n=13, title="VPC security controls", aws="Cloud Security Foundations · Module 4", practice="Lab 4.1 · security groups (90 min)", local="Local 07 starts in Week 14 · C5R1 Part 2 / C5R2 Part 1", due="Nothing to submit in Classroom this week · Local 07 due Mon 15 Feb, 23:59", concept=(
+        ("Security group", "A list of Allow rules on a server. It says who may connect, and on which port."),
+        ("Network ACL", "A numbered list of rules on a subnet. It covers every server in that subnet."),
+        ("Way in for admins", "The internet cannot connect straight to a private subnet. The lab shows two ways in.")),
+        check="You cannot open the web page on a server. Which two lists of rules do you check?", before="Open Module 4. Sign in to AWS Academy and check that Lab 4.1 opens.", during="Do Lab 4.1. For each test, note from where, to where, and what happened.", after="Keep your notes for Local 07. C5R1: test Docker at home before Week 14."),
     dict(n=14, title="NACL first-match reasoning", aws="Local workshop · CSF Module 4 recap", practice="NACL rule-order simulation", local="Local 07 · C5R1 Part 2 / C5R2 Part 1", due="Local 07 due 8 Feb", concept=(
         ("Order", "Read NACL rules from the lowest rule number upward."),
         ("Match", "The first matching allow or deny decides the packet."),
@@ -390,6 +390,29 @@ WEEK12_PLAIN = (
      "TEACHER NOTE. C5R1 uses this while running the Step-by-step. Save the whole command and the whole answer, not only the number. C5R2 can use it to read the class demo."),
 )
 
+# Week 13 is almost all lab time, so these slides are for pacing and reading results.
+# They leave the stateful/stateless and first-match reasoning to Local 07.
+WEEK13_PLAIN = (
+    ('LAB 4.1', 'Eight tasks in three parts', (
+        ('Tasks 1–2', 'Look', 'Find the subnets, the route tables and the security groups. Do not change anything yet.'),
+        ('Tasks 3–6', 'Limit web access', 'Open the web pages first. Then limit who can open them, one change at a time.'),
+        ('Tasks 7–8', 'Reach the private server', 'Connect in two ways: through a bastion host, and with Session Manager.')),
+     'Not finished when the class ends? Finish Lab 4.1 at home.',
+     "TEACHER NOTE. Task names follow the lab page in the AWS Module 4 deck (8 tasks, 90 minutes). The LMS steps are the authority. Suggested pace from the start of class: tasks 1-2 done by 0:25, tasks 3-6 by 1:05, tasks 7-8 by 1:35."),
+    ('LAB 4.1', 'Three notes for every test', (
+        ('From', 'Who connects?', 'Your computer, or another server? Write the address or the server name.'),
+        ('To', 'Which server and port?', 'Write the server name and the port. For http, the usual port is 80.'),
+        ('Result', 'Open or blocked?', 'Write what you saw, and the rule you think decided.')),
+     'After each change, test two things: one that must work and one that must be blocked.',
+     "TEACHER NOTE. Leave this slide up during the lab. A blocked test alone does not show that the design is right: the wanted traffic must still pass. The notes help in Week 14; Local 07 does not ask students to hand them in."),
+    ('LAB 4.1', 'The page does not open. Why?', (
+        ('It keeps loading', 'Often a blocked path', 'A security group or network ACL drops the traffic and sends no answer. Check the rules and the route.'),
+        ('Refused at once', 'Often no web server', 'Something said no at once. Check the port, and check that the web server is running.'),
+        ('Wrong address', 'http or https?', 'The browser may change http to https. That is usually port 443, not 80. Use the exact address in the lab.')),
+     'Read the result first. Then change one rule, not five.',
+     "TEACHER NOTE. These are likely causes, not proof. A timeout can also come from a missing route, no public address or a stopped instance. In the lab, a page that stops loading can be the expected result of the task, so ask students what the task wanted before they change a rule."),
+)
+
 
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
@@ -570,8 +593,8 @@ def build_week(week):
             band(slide, message)
             slide.notes_slide.notes_text_frame.text = note
 
-    if number == 12:
-        for section, title, cards, message, note in WEEK12_PLAIN:
+    if number in (12, 13):
+        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN}[number]:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
