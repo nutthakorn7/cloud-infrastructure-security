@@ -34,10 +34,9 @@ detailed teaching plan offline. AWS Academy material is not copied here.
 
 | Time | Part 1 | Part 2 |
 |---|---|---|
-| 10 min | Questions 1 and 2 | Start both apps (`:8109` and `:8110`) and read `/status` |
-| 15 min | Question 3 | 2a: README Step-by-step, vulnerable app |
-| 15 min | Question 4 | 2a: the fixed app, without a key and with a key |
-| 15 min (at home) | Question 5, then turn in | 2b and 2c, then turn in |
+| Week 09 class, 10 min | Watch a short demo | Start both apps (`:8109` and `:8110`) and read `/status` |
+| Week 09 class, 35 min | Questions 1–3 | 2a: README Step-by-step, vulnerable app, then fixed app |
+| At home, 10–15 min | Questions 4 and 5, then turn in | 2b and 2c, then turn in |
 
 Do only the Part for your room. The times are a guide.
 
