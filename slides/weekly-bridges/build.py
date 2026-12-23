@@ -31,8 +31,8 @@ BORDER = RGBColor(213, 220, 228)
 WHITE = RGBColor(255, 255, 255)
 
 # Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
-# Add Weeks 15-17 here, and their new due dates below, when each deck is rebuilt.
-CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9)}
+# Add Weeks 16-17 here, and their new due dates below, when each deck is rebuilt.
+CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9), 15: date(2027, 2, 16)}
 # Weeks with no class meeting: the footer shows this text instead of a class day.
 NO_CLASS = {10: "No class · homework 12–18 Jan 2027"}
 
@@ -110,11 +110,11 @@ WEEKS = [
         ("Match", "The first rule that matches decides: allow or deny. Then stop."),
         ("Check", "Test one source that must be blocked and one that must get in.")),
         check="For every request, ask: which rule matches first?", before="Bring your Week 03 VPC diagram and Week 13 notes. C5R1: start the Local 07 apps once at home.", during="Trace rules together. Then start your Part of Local 07.", after="Finish your Part of Local 07 and turn in the answer sheet."),
-    dict(n=15, title="KMS and data protection", aws="Cloud Security Foundations · Module 5", practice="Lab 5.1 · KMS (75 min)", local="Local 08 preview · C5R1 Part 2 / C5R2 Part 1", due="Local 08 due 22 Feb", concept=(
-        ("Key", "Create and authorize a KMS key for the data-protection workflow."),
-        ("Object", "Use the lab to observe S3 server-side encryption with KMS."),
-        ("Evidence", "Inspect CloudTrail KMS events and the effect of disabling the key.")),
-        check="What evidence distinguishes an encrypted object from usable access to it?", before="Open Module 5 and the KMS lab; check console access.", during="Use 10 minutes to orient, 75 for Lab 5.1 and 15 to capture results.", after="Keep your lab notes; begin Local 08 in the Week 16 workshop."),
+    dict(n=15, title="KMS and data protection", aws="Cloud Security Foundations · Module 5", practice="Lab 5.1 · AWS KMS (75 min in class)", local="Local 08 starts in Week 16 · C5R1 Part 2 / C5R2 Part 1", due="Nothing to submit in Classroom this week · Local 08 due Mon 1 Mar, 23:59", concept=(
+        ("Key", "Make a key in AWS KMS. Choose who may manage it and who may use it."),
+        ("Data", "Use the key for a file in S3 and for the disk of a server."),
+        ("Record", "Find who used the key in CloudTrail. Then turn the key off and see what changes.")),
+        check="One file, two links: what happens when you open each one?", before="Open Module 5. Sign in to AWS Academy and check that Lab 5.1 opens.", during="Start Lab 5.1 as soon as you sit down. Write three short notes for each task.", after="Keep your notes for Local 08. Finish Lab 5.1 at home if you need more time."),
     dict(n=16, title="Envelope encryption analysis", aws="CSF Module 5 recap · local workshop", practice="Data-key and key-access reasoning", local="Local 08 · C5R1 Part 2 / C5R2 Part 1", due="Local 08 due 22 Feb", concept=(
         ("Data key", "Use a data key to encrypt the object data."),
         ("KMS key", "Protect the data key with a KMS key and control its use."),
@@ -436,6 +436,29 @@ WEEK14_PLAIN = (
      "TEACHER NOTE. In Local 06, 403 meant not allowed. Here HTTP 200 comes with both allow and deny, so say this aloud. The model covers one inbound source and one port. It has no outbound rules, no reply traffic, no security group, no route and no NAT gateway."),
 )
 
+# Week 15: Lab 5.1 in three parts, what to write down, and how to read a failure.
+# This deck is public and Local 08 is not taught yet: no envelope-encryption answers here.
+WEEK15_PLAIN = (
+    ('LAB 5.1', 'Seven tasks in three parts', (
+        ('Tasks 1–4', 'A key and a file', 'Make the key. Upload a file to S3 with it. Try to open the file in two ways.'),
+        ('Task 5', 'The record', 'Open CloudTrail. Find an event that shows your key was used.'),
+        ('Tasks 6–7', 'A key and a server', 'Give a server an encrypted copy of its disk. Then turn the key off and see what happens.')),
+     'AWS plans 90 minutes for this lab. We have 75. Start it when you sit down.',
+     "TEACHER NOTE. Task names follow the lab page in the AWS Module 5 deck (7 tasks, 90 minutes). The LMS steps are the authority. Suggested pace from the start of class: tasks 1-4 done by 0:40, task 5 by 0:50, task 6 by 1:10, task 7 by 1:25."),
+    ('LAB 5.1', 'Three notes for every task', (
+        ('Action', 'What did you do?', 'For example: uploaded a file, opened a link, or started a server.'),
+        ('Key', 'Was the key on or off?', 'Write Enabled or Disabled. In Task 7, write what you see before and after.'),
+        ('Result', 'What did you see?', 'Write "worked", or copy the short error message.')),
+     'Never write down or share a signed link, a password or a secret key.',
+     "TEACHER NOTE. Leave this slide up during the lab. A signed (presigned) link works for anyone who has it until it stops working, so it must not go into notes, chat or screenshots. The notes help in Week 16; Local 08 does not ask students to hand them in."),
+    ('LAB 5.1', 'It failed. Is that a mistake?', (
+        ('Access denied', 'Who is asking?', 'A plain link has no signature. A signed link uses the permissions of the person who made it.'),
+        ('No event yet', 'Wait, then refresh', 'It can take some minutes. Check the Region. Remove the Read-only filter.'),
+        ('Server does not start', 'Look at the key first', 'Is the key on or off now? Then read what the task wanted you to see.')),
+     'Some tests in this lab should fail. Read the task before you change anything.',
+     "TEACHER NOTE. In this lab a failure can be the expected result, so ask what the task wanted first. CloudTrail Event history starts with the filter Read-only = false, which hides GenerateDataKey and Decrypt events. Turning a key off does not stop a server that is already running with its disk attached; the effect shows when AWS needs the key again. Turn the key on again only when the task says so. Do not schedule key deletion unless the lab page asks for it."),
+)
+
 
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
@@ -616,8 +639,8 @@ def build_week(week):
             band(slide, message)
             slide.notes_slide.notes_text_frame.text = note
 
-    if number in (12, 13, 14):
-        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN}[number]:
+    if number in (12, 13, 14, 15):
+        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN, 15: WEEK15_PLAIN}[number]:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
