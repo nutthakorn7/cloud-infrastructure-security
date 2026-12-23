@@ -31,8 +31,8 @@ BORDER = RGBColor(213, 220, 228)
 WHITE = RGBColor(255, 255, 255)
 
 # Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
-# Add Weeks 11-17 here, and their new due dates below, when each deck is rebuilt.
-CLASS_DAYS = {9: date(2027, 1, 12)}
+# Add Weeks 12-17 here, and their new due dates below, when each deck is rebuilt.
+CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19)}
 # Weeks with no class meeting: the footer shows this text instead of a class day.
 NO_CLASS = {10: "No class · homework 12–18 Jan 2027"}
 
@@ -90,11 +90,11 @@ WEEKS = [
         ("Record", "Keep the LMS result and submit Local 05 only in Classroom.")),
         check="Which work belongs in AWS Academy, and which belongs in Classroom?", before="Check your progress in AWS Academy: 10 Knowledge Checks and 6 graded labs.", during="Review weak topics, take the Course Assessment, then finish Local 05.", after="Turn in Local 05 by Mon 18 Jan, 23:59. Bring your questions to class on 19 Jan.",
         practice_label="At home", flow_section="HOMEWORK", flow_labels=("First", "Then", "Last")),
-    dict(n=11, title="Security principles and IAM", aws="Cloud Security Foundations · Modules 1–2", practice="Policy and role reasoning", local="Local 06 preview · C5R1 Part 2 / C5R2 Part 1", due="Local 06 due 25 Jan", concept=(
+    dict(n=11, title="Security principles and IAM", aws="Cloud Security Foundations · Modules 1–2", practice="Policy and role reasoning", local="Local 06 preview · C5R1 Part 2 / C5R2 Part 1", due="Nothing to submit this week · Local 06 due 1 Feb", concept=(
         ("Principal", "Identify who makes the request and which role session they use."),
         ("Action", "Name the requested operation and resource precisely."),
         ("Decision", "Evaluate applicable Allow and Deny statements in context.")),
-        check="What changes when the request runs under an assumed role?", before="Open CSF Modules 1–2; bring one access-control question.", during="Trace an IAM request with the instructor's Module 3 introduction.", after="Keep your policy trace. Complete Local 06 after the Week 12 lab."),
+        check="What changes when the request runs under an assumed role?", before="Open CSF Modules 1–2; bring one access-control question.", during="Trace an IAM request with the instructor's Module 3 introduction.", after="Keep your policy trace. C5R1: test Docker at home before Week 12."),
     dict(n=12, title="Effective permissions", aws="Cloud Security Foundations · Module 3", practice="Lab 3.1 · S3 resource policies (60 min)", local="Local 06 · C5R1 Part 2 / C5R2 Part 1", due="Local 06 due 25 Jan", concept=(
         ("Identity", "The user or role policy grants actions to the requesting identity."),
         ("Role", "Trust and assumption determine which role session can make the next request."),
@@ -338,6 +338,35 @@ WEEK9_PLAIN = (
 )
 
 
+# Week 11: plain-language slides for the guided policy trace (not from an AWS file).
+WEEK11_PLAIN = (
+    ('IN PLAIN WORDS', 'Three policies, three questions', (
+        ('On a user or role', 'Identity policy', 'It is attached to a user or a role. It says what that user or role may do.'),
+        ('Only on a role', 'Trust policy', 'It says who may take this role. It does not say which files the role may open.'),
+        ('On a resource', 'Resource policy', 'It is attached to a resource, such as a bucket. It names who may use it, and how.')),
+     'A role has two: a trust policy (who may take it) and an identity policy (what it may do).',
+     "TEACHER NOTE. Use this in the 25-minute users, roles and trust slot, with the attached Module 3 slides. A trust policy is technically a resource-based policy attached to a role; keep that for a student who asks."),
+    ('IN PLAIN WORDS', 'After taking a role, who is asking?', (
+        ('Before', 'You are the user', 'Your requests use the permissions of your own user.'),
+        ('Take the role', 'AWS checks first', 'The trust policy must allow it. Then you get temporary keys for the role.'),
+        ('After', 'You act as the role', 'A request made with those keys comes from the role, not from your user. It still needs an Allow.')),
+     'Taking a role is one request. Reading a file is another request. Check both.',
+     "TEACHER NOTE. Stress the last card: a successful AssumeRole does not grant every S3 action. The role's permissions replace the user's for requests made with the role credentials; they are not added together. The user may also need an Allow for sts:AssumeRole; the practice sheet gives one."),
+    ('IN PLAIN WORDS', 'Three steps to yes or no', (
+        ('Step 1', 'Write the request', 'Who asks? Which action? On which resource? With the keys of a role, who = the role.'),
+        ('Step 2', 'Look for a Deny', 'Does a Deny match this request? Then stop. The answer is no, even if an Allow also matches.'),
+        ('Step 3', 'Look for an Allow', 'Does an Allow match? Then yes. If nothing says Allow, the answer is no.')),
+     'This is the simple case: one AWS account. Other controls can still block a request.',
+     "TEACHER NOTE. Leave this slide on the screen during the 45-minute trace. Same account: an Allow in either the identity policy or the bucket policy is enough. Across accounts both sides must allow. Permissions boundaries, SCPs, session policies and S3 Block Public Access are left out on purpose; name them only if asked."),
+    ('PRACTICE', 'Trace it together: class-reports', (
+        ('User', 'mali', 'May take the role ReportReader. No permission for any bucket.'),
+        ('Role', 'ReportReader', 'Trust policy: mali may take it. Identity policy: may read files in class-reports.'),
+        ('Bucket', 'class-reports', 'Its policy lets ReportReader add files. It denies deleting files to everyone.')),
+     'Use the practice sheet. Write who, action, resource, then yes or no, and why.',
+     "TEACHER NOTE. Answers are in the instructor class script, not here, because this deck is public. This is practice, not Local 06: names and policies are different on purpose."),
+)
+
+
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     shape.fill.solid()
@@ -503,6 +532,14 @@ def build_week(week):
 
     if number == 9:
         for section, title, cards, message, note in WEEK9_PLAIN:
+            slide = base(prs, week, section, title, len(prs.slides) + 1)
+            for i, (kicker, headline, body) in enumerate(cards):
+                card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
+            band(slide, message)
+            slide.notes_slide.notes_text_frame.text = note
+
+    if number == 11:
+        for section, title, cards, message, note in WEEK11_PLAIN:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
