@@ -33,6 +33,8 @@ WHITE = RGBColor(255, 255, 255)
 # Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
 # Add Weeks 11-17 here, and their new due dates below, when each deck is rebuilt.
 CLASS_DAYS = {9: date(2027, 1, 12)}
+# Weeks with no class meeting: the footer shows this text instead of a class day.
+NO_CLASS = {10: "No class · homework 12–18 Jan 2027"}
 
 # Each bridge fills the course-specific gap between the AWS Academy deck and
 # our own worksheet. The AWS module/lab remains the main teaching material.
@@ -82,11 +84,12 @@ WEEKS = [
         ("Scale", "Unrestricted expensive requests can keep adding capacity up to the configured limit."),
         ("Control", "Limit abusive demand, then verify ordinary requests still succeed.")),
         check="What evidence shows the fix limits load without breaking legitimate use?", before="Open Module 10 and the scaling lab.", during="Run the AWS lab, then compare local load and cost outcomes.", after="Begin your assigned Local 05 Part; keep request and response evidence."),
-    dict(n=10, title="Foundations completion", aws="Cloud Foundations · course assessment", practice="Foundations review; assessment outside class", local="Local 05 · C5R1 Part 1 / C5R2 Part 2", due="Local 05 due 11 Jan", concept=(
+    dict(n=10, title="Foundations completion", aws="Cloud Foundations · Course Assessment", practice="Review weak topics, then take the Course Assessment", local="Finish Local 05 · C5R1 Part 1 / C5R2 Part 2", due="No class this week · Local 05 and Course Assessment due 18 Jan", concept=(
         ("Review", "Use the AWS modules and graded-lab feedback to find weak topics."),
         ("Assessment", "Complete the Course Assessment in AWS Academy under its LMS rules."),
         ("Record", "Keep the LMS result and submit Local 05 only in Classroom.")),
-        check="Which work belongs in AWS Academy, and which belongs in Classroom?", before="Check the LMS assessment window and Local 05 evidence.", during="Use class time for targeted Foundations review.", after="Complete the AWS assessment and submit Local 05 by its due date."),
+        check="Which work belongs in AWS Academy, and which belongs in Classroom?", before="Check your progress in AWS Academy: 10 Knowledge Checks and 6 graded labs.", during="Review weak topics, take the Course Assessment, then finish Local 05.", after="Turn in Local 05 by Mon 18 Jan, 23:59. Bring your questions to class on 19 Jan.",
+        practice_label="At home", flow_section="HOMEWORK", flow_labels=("First", "Then", "Last")),
     dict(n=11, title="Security principles and IAM", aws="Cloud Security Foundations · Modules 1–2", practice="Policy and role reasoning", local="Local 06 preview · C5R1 Part 2 / C5R2 Part 1", due="Local 06 due 25 Jan", concept=(
         ("Principal", "Identify who makes the request and which role session they use."),
         ("Action", "Name the requested operation and resource precisely."),
@@ -375,7 +378,8 @@ def base(prs, week, section, title, page):
     text(slide, title, .58, 1.02, 11.1, .7, 37, NAVY, True)
     slide.shapes.add_picture(str(LOGO), Inches(10.97), Inches(.35), width=Inches(1.75))
     day = CLASS_DAYS.get(week["n"], date(2026, 11, 3) + timedelta(weeks=week["n"] - 1))
-    text(slide, f"KOSEN-KMITL | 02005097 Cloud Infrastructure and Security · {day.strftime('%d %b %Y')}", .58, 7.12, 11.5, .2, 10.5, GREY)
+    when = NO_CLASS.get(week["n"], day.strftime("%d %b %Y"))
+    text(slide, f"KOSEN-KMITL | 02005097 Cloud Infrastructure and Security · {when}", .58, 7.12, 11.5, .2, 10.5, GREY)
     text(slide, str(page), 12.7, 7.12, .2, .2, 10.5, GREY, align=PP_ALIGN.RIGHT)
     return slide
 
@@ -413,7 +417,7 @@ def build_week(week):
     slide = base(prs, week, "COURSE BRIDGE", week["title"], 1)
     text(slide, "AWS Academy is the main lesson. This short deck connects it to our class work.", .58, 1.7, 11.9, .35, 19, GREY)
     card(slide, .58, 3.78, "Primary", "AWS Academy", week["aws"])
-    card(slide, 4.77, 3.78, "In class", "Practice", week["practice"], ORANGE)
+    card(slide, 4.77, 3.78, week.get("practice_label", "In class"), "Practice", week["practice"], ORANGE)
     card(slide, 8.96, 3.78, "Course work", "Local task", week["local"])
     band(slide, week["due"] + (" · Use only your assigned Part" if not week["due"].startswith("No Local") else ""))
     notes(slide, week)
@@ -424,10 +428,11 @@ def build_week(week):
     band(slide, week["check"])
     notes(slide, week)
 
-    slide = base(prs, week, "CLASS FLOW", "What to do this week", 3)
-    for i, (kicker, headline, body) in enumerate((("Before class", "Prepare", week["before"]),
-                                                  ("In class", "Work", week["during"]),
-                                                  ("After class", "Record", week["after"]))):
+    slide = base(prs, week, week.get("flow_section", "CLASS FLOW"), "What to do this week", 3)
+    labels = week.get("flow_labels", ("Before class", "In class", "After class"))
+    for i, (kicker, headline, body) in enumerate(((labels[0], "Prepare", week["before"]),
+                                                  (labels[1], "Work", week["during"]),
+                                                  (labels[2], "Record", week["after"]))):
         card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
     band(slide, "AWS work stays in AWS Academy · Local work stays in Classroom")
     notes(slide, week)
