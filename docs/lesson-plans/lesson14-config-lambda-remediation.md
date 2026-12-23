@@ -15,7 +15,7 @@ words only (`course-plan.md` §"Licensing"; `docs/course-specification.md` §2).
 | **Course** | Cloud Infrastructure & Security · subject code **02005097** (`README.md`, `course-plan.md`) |
 | **AWS lesson this attaches to** | **Week 18, Cloud Security Foundations Module 7 Lab 7.1** — AWS Config and Lambda incident response; the original local add-on tests a remediation logic error |
 | **Add-on kind** | **HYBRID** — small runnable lab plus conceptual material; AWS Config's resource-inventory / compliance-tracking machinery is **concept only**, covered in the worksheet, not simulated in code (`README.md`; `docs/course-specification.md` §6) |
-| **Block** | **2** (`docs/course-specification.md` §6, `course-plan.md`). Block 2 = **Conventional for Section A**, **AIR-Sec for Section B** — the reverse of Block 1 (`docs/course-specification.md` §6 "Block assignment"; `course-plan.md`) |
+| **Block** | **2** (`docs/course-specification.md` §6, `course-plan.md`). Block 2 = **Conventional for C5R2**, **AIR-Sec for C5R1** — the reverse of Block 1 (`docs/course-specification.md` §6 "Block assignment"; `course-plan.md`) |
 | **Duration of this add-on** | **45–60 min outside the Week 18 class** — the figure the lab's own `README.md` states. The 75-minute AWS Lab 7.1 runs in the 100-minute class first |
 | **Lab folder** | `labs/lesson14-config-lambda-remediation` |
 | **Targets** | `vulnerable_app.py` on **:8115** · `fixed_app.py` on **:8116** (`docker-compose.yml`) |
@@ -122,6 +122,8 @@ the default one.
   Lambda function remediating it**, completed during the 75-minute class block. This is where the actual
   console UI is learned — Config rules, the compliance timeline, the Lambda console and CloudWatch
   Logs. Nothing in this add-on re-teaches or replaces any of that, and no AWS Academy file is used.
+- **What starts the function in Lab 7.1?** Students find this step in the lab themselves. Do not
+  name it on slides or in Classroom; the accepted answers are in the instructor key.
 
 **On their own machine:**
 - **Docker Desktop** working ([SUBMISSION.md](../../SUBMISSION.md) one-time setup).
@@ -140,7 +142,7 @@ the default one.
   labs, which allocate 8104–8117 (`course-plan.md`), but another lesson's containers left running
   will still hold their own ports.
 - **Decide, and announce, which arm this section is running** — Block 2 is **Conventional for
-  Section A** and **AIR-Sec for Section B**. See §8 risk 8 and §9 note 4.
+  C5R2** and **AIR-Sec for C5R1**. See §8 risk 8 and §9 note 4.
 
 ## 4. The add-on session — minute by minute
 
@@ -154,7 +156,7 @@ the default one.
 self-check is the README's "Run it" block (`python3 -m pip install requests`, then
 `python3 exploit.py`).
 
-### 4a. AIR-Sec section (Block 2 = Section B) — 60-minute plan
+### 4a. AIR-Sec room (C5R1, homework) — 60-minute guide
 
 | Suggested | Task | Student does (task names and content from the lab) | Evidence produced |
 |---|---|---|---|
@@ -190,7 +192,7 @@ then `python3 exploit.py` reproduced the README's captured output exactly, exit 
 - Exit ticket (one sentence): *"what would you check, in a monitoring dashboard, that would have
   caught this?"*
 
-### 4b. Conventional section (Block 2 = Section A)
+### 4b. Conventional room (C5R2, homework)
 
 The worksheet's own instruction is *"complete only the part assigned to you this block"*, and Part 1
 — five short-answer questions (2–4 sentences each, Thai or English) on what a Config rule does and what COMPLIANT vs NON_COMPLIANT means; how a
@@ -198,8 +200,8 @@ Lambda-based remediation fits a configured detect → decide → act → verify 
 security group rules; why an inverted-logic bug is more dangerous than a crash or a no-op; and a
 real-world consequence of SSH/RDP open to `0.0.0.0/0` — carries **no flag and no AI-resilience
 layer**. That is exactly the manipulation `course-plan.md` describes: a standard take-home worksheet
-question on the same concept. Use the slot for guided discussion of those five questions; the
-exploit is not run in this arm.
+question on the same concept. Students answer the five questions at home, after
+Lab 7.1; the exploit is not run in this arm.
 
 The C5R2 Conventional submission is Part 1 only; it does not require running the local Docker
 target. C5R1 AIR-Sec completes the Part 2 lab and analysis outside class.
@@ -299,7 +301,7 @@ Use the attached six-criterion rubric; the shared demo flag carries no points by
 | **5. A student concludes the bug is "SSH is open".** It is not — SSH-from-anywhere is the *seeded finding*, present before any code runs. The bug is that remediation kept it and revoked 80/443 | Grade both halves of 2a. Require the student to state what happened to ports 80 and 443, not only that port 22 survived. The one-question check in §4a is designed to surface this |
 | **6. Two people use one container instance.** `security_group` is one module-level dictionary per process, so one student's `/reset` would erase the other's state | Each student downloads the public repo and runs their own containers locally, as the README and [SUBMISSION.md](../../SUBMISSION.md) specify |
 | **7. The shared demo flag is mistaken for proof.** `docker-compose.yml` uses one public marker, so students can copy the same value | Grade the complete vulnerable and fixed request/response evidence, code trace, explanation, and viva; the marker alone carries no credit |
-| **8. Arm mix-up between sections.** In Block 2, Section A runs **Conventional** (Part 1) and Section B runs **AIR-Sec** (Part 2), the reverse of Block 1. A student who completes the wrong part has produced evidence that cannot be graded for their arm | The worksheet and Classroom both state C5R1 Part 2 / C5R2 Part 1; repeat that assignment in the Week 18 briefing |
+| **8. Arm mix-up between sections.** In Block 2, C5R2 runs **Conventional** (Part 1) and C5R1 runs **AIR-Sec** (Part 2), the reverse of Block 1. A student who completes the wrong part has produced evidence that cannot be graded for their arm | The worksheet and Classroom both state C5R1 Part 2 / C5R2 Part 1; repeat that assignment in the Week 18 briefing |
 | **9. First `docker compose up -d --build` needs a base image download and package install** | Students run the local add-on outside class on their own machines. Tell them the first build can take longer; use the Assignment private comment to report a blocked setup with the error text before the deadline |
 | **10. Ethics drift into the Learner Lab or a real account.** A student with the AWS console open in the next tab is one step from revoking or widening a rule on a real security group "to see what happens" | Restate [ETHICS.md](../../ETHICS.md) rules 1–3 at the start and again before students switch back to AWS: the local labs and their own sandbox are the only approved targets, and probing real AWS can suspend the whole class's accounts. Changing inbound rules is a *destructive* action even in a sandbox — it can break the student's own running lab |
 | **11. A student finishes 2a in ten minutes** | Extension that needs no new code: have them state the post-condition assertion that would have caught this in review — the check `exploit.py` already makes on the fixed target (`{r["port"] for r in fixed_sg["rules"]} == {80, 443}`) is exactly it. Ask them why a test on the return status could never have caught it |
@@ -322,8 +324,8 @@ parity-gated and graded, and must not be edited to make this plan tidy
    curriculum monorepo's `lessons/config-lambda-remediation/lesson.yml` now records
    `duration_min: 60`. The Week 18 meeting is 100 minutes, including 75 minutes for AWS Lab 7.1. The Cloud course
    manifests now use per-lesson durations instead of a shared three-hour default.
-4. **Fixed:** the worksheet header now says Section A = Block 2 Conventional and Section B = Block 2
-   AIR-Sec "(reversed from Block 1)". Earlier note: **The worksheet's arm-assignment line is ambiguous for Section B.** `worksheet.md` opens with
+4. **Fixed (2026-12-23):** the worksheet header now names the rooms: C5R2 does Part 1 and C5R1 does
+   Part 2. Earlier note: **The worksheet's arm-assignment line is ambiguous for Section B.** `worksheet.md` opens with
    *"Section is assigned Block 1 = AIR-Sec or Block 2 = Conventional … (Lesson 14 falls in Block 2.)"*
    — which reads as though Block 2 is Conventional for everyone. The design is counterbalanced:
    Section A = Block 1 AIR-Sec / Block 2 Conventional, **Section B is the reverse**
