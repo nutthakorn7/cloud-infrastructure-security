@@ -62,7 +62,7 @@ By the end of this add-on a student can:
   group inbound rules, and say which is generally safer and why (worksheet Part 1 Q3).
 - K3 — Identify an **inverted comparison** (`in` vs `not in` an allowed-ports set) as the bug class,
   and explain why it is a **silent** failure — no exception, no error log, `200 OK` either way
-  (README "Objectives"; `remediation_engine.py` docstrings).
+  (`remediation_engine.py` docstrings).
 - K4 — Explain why "it ran without errors" is not evidence that a remediation function did the right
   thing, and why an inverted-logic bug is worse for an on-call engineer than a crash (worksheet
   Part 1 Q4, Part 2c).
@@ -76,9 +76,9 @@ By the end of this add-on a student can:
   `remediation_engine.py:seed_rules`).
 - P2 — Run the `/reset` → `/remediate` → `/security-group` sequence against **:8115** and show the
   two-part failure: the SSH-from-anywhere rule **survives**, and ports 80/443 are **wrongly
-  revoked** — capturing the flag the vulnerable app returns (worksheet 2a; README signature step 4).
+  revoked** — capturing the flag the vulnerable app returns (worksheet 2a; README steps 3–5).
 - P3 — Run the identical sequence against **:8116** and show only the 80/443 rules remain, the SSH
-  rule is correctly revoked, and **no flag** is returned (README signature step 5).
+  rule is correctly revoked, and **no flag** is returned (README step 6).
 - P4 — Point at the single flipped comparison in `remediation_engine.py` that separates
   `remediate_correct` from `remediate_inverted`, and state which app calls which.
 - P5 — Find the planted flaw in the AI-supplied `remediate()` function in worksheet 2b and say in
@@ -152,7 +152,8 @@ the default one.
 > treat these numbers as fixed course material, and do not edit the lab to make them add up.
 
 **Kickoff:** students follow the README's **Step-by-step** (steps 0–7), which starts with
-`docker compose up -d --build` and gives every `curl` with the output to expect. The optional
+`docker compose up -d --build` and gives every `curl` with the fields to read, but not the lab results
+(changed 2026-12-23). The optional
 self-check is the README's "Run it" block (`python3 -m pip install requests`, then
 `python3 exploit.py`).
 
@@ -181,7 +182,7 @@ able to state it and reproduce it.
 **Optional one-shot check.** `python3 exploit.py` — expect two `PASS` lines and exit `0`: the
 dangerous rule plus flag surviving remediation on :8115, and the dangerous rule correctly removed
 with no flag on :8116. *(Re-verified on this machine on 2026-07-26: `docker compose up -d --build`
-then `python3 exploit.py` reproduced the README's captured output exactly, exit code 0.)*
+then `python3 exploit.py` gave the two `PASS` lines, exit code 0; run again on 2026-12-23.)*
 
 **Checks for understanding**
 - After the baseline `POST /reset`: cold-call — *"three rules, all open to `0.0.0.0/0`. Which one is
@@ -278,9 +279,9 @@ Everything below is visible in the lab's own source.
 identify a student or prove the full exercise. Do not mint or distribute personal `.env` files.
 Assess the before/after requests and responses, code trace, explanation, and viva.
 
-**Deliverable, per the lab README.** The exact request/response sequence (`/reset`,
-`/remediate`, `/security-group`) against both apps, the resulting rule sets, and an explanation of
-why inverted allowlist logic is more dangerous than a rule that simply does nothing.
+**Deliverable, per the lab README.** C5R1: the exact request/response sequence (`/reset`,
+`/remediate`, `/security-group`) against both apps, with the resulting rule sets, and the answers to
+2b and 2c. C5R2: the answers to Part 1.
 
 **Submission.** Answers and evidence written on the **Local10 Answer Sheet** copy that
 Classroom makes for each student, then Turn in (no PDF) by **Mon 8 Mar 2027, 23:59
