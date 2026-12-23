@@ -31,8 +31,8 @@ BORDER = RGBColor(213, 220, 228)
 WHITE = RGBColor(255, 255, 255)
 
 # Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
-# Add Weeks 12-17 here, and their new due dates below, when each deck is rebuilt.
-CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19)}
+# Add Weeks 13-17 here, and their new due dates below, when each deck is rebuilt.
+CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26)}
 # Weeks with no class meeting: the footer shows this text instead of a class day.
 NO_CLASS = {10: "No class · homework 12–18 Jan 2027"}
 
@@ -95,11 +95,11 @@ WEEKS = [
         ("Action", "Name the requested operation and resource precisely."),
         ("Decision", "Evaluate applicable Allow and Deny statements in context.")),
         check="What changes when the request runs under an assumed role?", before="Open CSF Modules 1–2; bring one access-control question.", during="Trace an IAM request with the instructor's Module 3 introduction.", after="Keep your policy trace. C5R1: test Docker at home before Week 12."),
-    dict(n=12, title="Effective permissions", aws="Cloud Security Foundations · Module 3", practice="Lab 3.1 · S3 resource policies (60 min)", local="Local 06 · C5R1 Part 2 / C5R2 Part 1", due="Local 06 due 25 Jan", concept=(
-        ("Identity", "The user or role policy grants actions to the requesting identity."),
-        ("Role", "Trust and assumption determine which role session can make the next request."),
-        ("Resource", "A bucket policy can grant resource access; an applicable explicit Deny wins.")),
-        check="Can a bucket policy change the result of an implicit identity-policy deny?", before="Open Module 3 and the Week 02 lab-entry guide.", during="Complete Lab 3.1 and trace the user-to-role-to-bucket path.", after="Submit your assigned Local 06 Part with the final permission evidence."),
+    dict(n=12, title="Effective permissions", aws="Cloud Security Foundations · Module 3", practice="Lab 3.1 · S3 resource policies (60 min)", local="Local 06 · C5R1 Part 2 / C5R2 Part 1", due="Local 06 due Mon 1 Feb, 23:59", concept=(
+        ("Identity", "The policy on a user or a role says what it may do."),
+        ("Role", "First you take the role. After that, your requests come from the role."),
+        ("Resource", "The policy on a bucket can also say Allow. If any policy says Deny, the answer is no.")),
+        check="If the policy on your role says nothing about a bucket, can the bucket policy still say yes?", before="Open Module 3 and the Week 02 lab-entry guide. C5R1: start the Local 06 apps once at home.", during="Do Lab 3.1. For each try, note who asked and which policy decided.", after="Finish your Part of Local 06 and turn in the answer sheet."),
     dict(n=13, title="VPC security controls", aws="Cloud Security Foundations · Module 4", practice="Lab 4.1 · security groups (90 min)", local="Local 07 preview · C5R1 Part 2 / C5R2 Part 1", due="Local 07 due 8 Feb", concept=(
         ("Security group", "Apply instance-level traffic rules; return traffic is stateful."),
         ("Network ACL", "Apply ordered subnet-level rules in both directions."),
@@ -147,11 +147,11 @@ SUPPLEMENTS = {
         ("Cost bound", "Minimum and maximum", "Minimum preserves baseline capacity; maximum limits scale and cost, but a high maximum still permits costly abuse."),
         ("Two controls", "Key + rate limit", "An API key identifies an allowed caller; a rate limit bounds calls even if a valid key is leaked.")),
         "Local 05: check that normal requests still succeed after both controls are applied."),
-    12: ("Who a bucket policy can admit", (
-        ("Wildcard", "Principal: *", "The policy names every principal, including anonymous callers, before any conditions are evaluated."),
-        ("Tag condition", "A narrower match", "A PrincipalTag condition excludes anonymous callers without that tag, but does not name one intended role."),
-        ("Scope", "Name the role", "Use the intended role as Principal and check its assumption and resource permissions.")),
-        "Local 06: a tag condition is not the same as scoping access to BucketsAccessRole."),
+    12: ("Who can a bucket policy let in?", (
+        ("Wildcard", "Principal: *", "Everyone matches this, even a caller with no AWS account. Read the rest of the statement next."),
+        ("Condition", "One more test", "The Allow works only if the condition also matches. Ask: who can pass this test?"),
+        ("Safety switch", "Block Public Access", "S3 can block public access even when a bucket policy says Allow.")),
+        "Read the whole statement: Principal, Action, Resource and Condition."),
     16: ("SSE-KMS envelope and key states", (
         ("Upload", "Two data-key copies", "S3 requests a data key, uses the plaintext copy for object encryption, and keeps the encrypted copy with the object."),
         ("Read", "KMS on later read", "S3 discards the plaintext data key. In the worksheet's per-object SSE-KMS flow, a later read calls KMS to decrypt its stored copy."),
@@ -367,6 +367,30 @@ WEEK11_PLAIN = (
 )
 
 
+# Plain-language add-on for Week 12: running Lab 3.1 with a purpose, then reading
+# the local lab's answers. No Local 06 answers: this deck is public.
+WEEK12_PLAIN = (
+    ('LAB 3.1', 'Three notes for every try', (
+        ('Before', 'Who am I now?', 'Look at the top right of the AWS console. Are you the user, or the role?'),
+        ('Try', 'One action, one bucket', 'Write the action and the bucket. Guess yes or no before you click.'),
+        ('After', 'Which policy decided?', 'Look for a Deny and an Allow that match. Not sure? Write which policies you checked.')),
+     'A failed try is a result too. Write it down; do not change a policy to make it pass.',
+     "TEACHER NOTE. Show this before the 60-minute AWS lab and leave it on the screen. Follow the current LMS steps; this slide does not replace them. The notes are what C5R2 needs for Part 1 Q2. Do not give the Q2 answer: ask 'who is asking now?' and 'which policy says that?'."),
+    ('LOCAL 06', 'AWS lab and local lab', (
+        ('AWS Academy', 'Real IAM', 'AWS checks every policy that applies. Your lab result is saved in AWS Academy.'),
+        ('Local lab', 'A small model', 'Two small apps run on your computer. One has a weak bucket policy; the other has a fixed one.'),
+        ('Not in the model', 'No trust, no Deny', 'Anyone can ask the local app for a role token. Send no token, and you are anonymous.')),
+     'Use Lab 3.1 to see what AWS does. Use the local lab to compare two policies.',
+     "TEACHER NOTE. Both rooms. The model has no Deny, conditions or trust policy, and leaves out Block Public Access, permissions boundaries and accounts. Tokens live in memory: after a restart, take the role again. A token from port 8107 does not work on port 8108."),
+    ('LOCAL 06', 'Read the answer from the app', (
+        ('HTTP 200', 'Allowed', 'A policy allowed the request, and it worked.'),
+        ('HTTP 403', 'Not allowed', 'No policy allowed the request. The app says AccessDenied.'),
+        ('HTTP 404', 'Allowed, but no file', 'You may read here, but this file does not exist. The app says NoSuchKey.')),
+     'This is our local app. Real S3 may answer 403 for a missing file if you may not list the bucket.',
+     "TEACHER NOTE. C5R1 uses this while running the Step-by-step. Save the whole command and the whole answer, not only the number. C5R2 can use it to read the class demo."),
+)
+
+
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     shape.fill.solid()
@@ -540,6 +564,14 @@ def build_week(week):
 
     if number == 11:
         for section, title, cards, message, note in WEEK11_PLAIN:
+            slide = base(prs, week, section, title, len(prs.slides) + 1)
+            for i, (kicker, headline, body) in enumerate(cards):
+                card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
+            band(slide, message)
+            slide.notes_slide.notes_text_frame.text = note
+
+    if number == 12:
+        for section, title, cards, message, note in WEEK12_PLAIN:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
