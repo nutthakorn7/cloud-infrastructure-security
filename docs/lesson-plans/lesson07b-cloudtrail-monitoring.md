@@ -23,7 +23,7 @@ material is reproduced here; the bridge and simulation are described in our own 
 | **Delivery** | Homework from Tue 23 Feb 2027 (no Week 17 class): about 75 minutes for the AWS lab, then 45–60 minutes for Local 09, due and closing Mon 8 Mar 2027 at 23:59. |
 | **Lab folder** | `labs/lesson07b-cloudtrail-monitoring` |
 | **Slides** | Original [Week 17 course bridge](../../slides/weekly-bridges/output/Week17_Cloud_Course_Bridge.pptx); AWS Module 6 slides remain primary |
-| **Analogous bug class** | CWE-778 (Insufficient Logging) **adjacent** / detective-control logic error — "the control exists and runs, but its aggregation key silently excludes the real attack shape" (lab README) |
+| **Analogous bug class** | CWE-778 (Insufficient Logging) **adjacent** / detective-control logic error (lab README) |
 | **CLOs addressed** | **CLO2** demonstrate the misconfiguration · **CLO3** apply the correct control and verify empirically (course spec §6 row for this lesson) |
 
 > **Assessment:** Local 09 is 6 of the 60 Local points (Technical 5,
@@ -56,7 +56,7 @@ By the end of this add-on a student can:
 - K3 — Distinguish a **password-spray** pattern (many usernames, one source, 1–2 failures each)
   from a **classic brute-force** pattern (one username, many failures, one source), and say why
   both look like "many failed logins" in the raw log yet need different aggregation logic
-  (worksheet Part 1 Q3; README "Why it's exciting").
+  (worksheet Part 1 Q3).
 - K4 — Explain why a wrong aggregation key is a **security** bug rather than a tuning or
   false-positive-rate issue — the control runs on every request, never crashes, never errors, and
   still cannot see the attack (worksheet Part 1 Q5).
@@ -69,7 +69,7 @@ By the end of this add-on a student can:
   across 20 attempts (worksheet 2a).
 - P3 — Run the **negative control** — the same username three times from the same IP against the
   *vulnerable* app — and show it *does* alert, proving the counter mechanics work and that the key
-  choice is the defect (README "The vulnerability").
+  choice is the defect (README step 5).
 - P4 — Run the identical spray against the fixed app on `:8112`, identify the attempt number the
   alert fires on, and capture the emitted flag (worksheet 2a).
 - P5 — State the general defender's principle: choose what you group log events by to match the
@@ -102,8 +102,9 @@ key does not match the threat, the control is decorative.
 CloudTrail, CloudWatch Logs, EventBridge, SNS, metric filters/alarms and Logs Insights
 for monitoring; its event example is a security-group change, not the local
 failed-login case. Week 17 bridge slide 5 introduces counting with an everyday example.
-The student README's concept bridge teaches the aggregation-key reasoning for failed
-logins before the worksheet is due.
+The student README's concept bridge explains the aggregation key with the same lunch-order
+example. It gives the commands and the checks for each step, but not the lab results
+(changed 2026-12-23): students find and explain them.
 
 **For Local 09:** C5R2 needs the README and Answer Sheet only. C5R1
 needs Docker Desktop and `curl` on each student's own computer; the student
