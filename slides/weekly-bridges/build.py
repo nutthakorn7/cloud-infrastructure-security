@@ -493,8 +493,8 @@ WEEK17_PLAIN = (
      "HOMEWORK NOTE. The FLAG value is the same for everyone and gives no points. Your commands, results and explanation are what count."),
     ('DATES', 'Three dates to remember', (
         ('Mon 1 Mar', 'Local 08', 'Turn in by 23:59.'),
-        ('Tue 2 Mar', 'Last class', 'We do Lab 7.1. Module 8 and the Course Assessment are planned by this date.'),
-        ('Mon 8 Mar', 'Local 09 and Local 10', 'Classroom closes both at 23:59. No late work after that.')),
+        ('Tue 2 Mar', 'Last class', 'We do Lab 7.1. Finish Module 8 by this date.'),
+        ('Mon 8 Mar', 'Three things are due', 'Local 09 and Local 10 close at 23:59. No late work. Finish the Course Assessment in AWS Academy too.')),
      'See a different date in AWS Academy? Tell your teacher early.',
      "HOMEWORK NOTE. Local 10 starts in the last class. AWS Academy work is turned in inside AWS Academy, not in Classroom."),
 )
@@ -526,7 +526,7 @@ WEEK18_PLAIN = (
      'About 45–60 minutes at home. Your own words count, not perfect English.',
      "HOMEWORK NOTE. The FLAG value is the same for everyone and gives no points. Your commands, results and explanation are what count. The local lab is a small model: it does not use AWS Config, Lambda or a real security group."),
     ('FINISH', 'Before you leave this course', (
-        ('AWS Academy', 'Is everything done?', 'Open your grades. Check the Knowledge Checks, the labs and the Course Assessment.'),
+        ('AWS Academy', 'Is everything done?', 'Check your Knowledge Checks and labs. The Course Assessment is due Mon 8 Mar, 23:59.'),
         ('Classroom', 'Local 09 and Local 10', 'Both close on Mon 8 Mar at 23:59. Check that you see "Turned in". No late work.'),
         ('Your ideas', 'Tell your teacher', 'One thing that helped you. One thing to change for the next group.')),
      'A missing score, or a problem? Write a private comment before Mon 8 Mar, 23:59. Thank you!',

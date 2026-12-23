@@ -139,7 +139,8 @@ do not add make-up classes or present the after-class Local work as supervised m
 Since 2026-12-15 the Week 17 plan below is homework, not a class, and the Week 18 plan runs on
 Tue 2 Mar 2027. Week 17 uses 10 minutes of briefing, 75 minutes for AWS Lab 6.1, and 15 minutes for
 event/alert verification and debrief. After class, students study Security Module 8,
-complete its Course Assessment by the course's 2 March 2027 deadline shown in Classroom,
+complete the Security Foundations Course Assessment by Mon 8 March 2027, 23:59 (moved from 2 March
+on 23 December 2026, because Lab 7.1 is done in class on 2 March),
 and spend about 45–60 minutes on Local 09. The accessible AWS Academy teaching view did not
 display a due date for that assessment on 11 November 2026; check the current LMS availability
 and any learner-specific deadline before the Week 17 Draft is posted.
