@@ -31,8 +31,7 @@ BORDER = RGBColor(213, 220, 228)
 WHITE = RGBColor(255, 255, 255)
 
 # Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
-# Add Weeks 17-18 here, and their new due dates below, when each deck is rebuilt.
-CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9), 15: date(2027, 2, 16), 16: date(2027, 2, 23)}
+CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9), 15: date(2027, 2, 16), 16: date(2027, 2, 23), 18: date(2027, 3, 2)}
 # Weeks with no class meeting: the footer shows this text instead of a class day.
 NO_CLASS = {10: "No class · homework 12–18 Jan 2027", 17: "No class · homework 23 Feb–8 Mar 2027"}
 
@@ -126,12 +125,11 @@ WEEKS = [
         ("Tell", "Amazon SNS sends an email, so a person can check what happened.")),
         check="If CloudTrail only writes records, who tells you that something happened?", before="Read Module 6. Open Lab 6.1 and check that you can read your email.", during="Do Lab 6.1 step by step. Do each test in the lab and look for the alert.", after="Read the Local 09 README. Do your Part and turn in by Mon 8 Mar. No late work.",
         practice_label="At home", flow_section="HOMEWORK", flow_labels=("First", "Then", "Last")),
-    dict(n=18, title="Config and Lambda remediation", aws="Cloud Security Foundations · Module 7", practice="Lab 7.1 · Config / Lambda (75 min)", local="Local 10 · C5R1 Part 2 / C5R2 Part 1", due="Local 10 closes 8 Mar", concept=(
-        ("Observe", "AWS Config records the security-group configuration change."),
-        ("Remediate", "A separately configured response invokes Lambda to restore intended inbound rules."),
-        ("Prove", "Check the final security group and CloudWatch Logs, not only function success.")),
-        check="What proves the dangerous rule was removed?", before="Open Module 7 and the remediation lab.", during="Complete Lab 7.1 and compare before-and-after rules.", after="Use slides 5–7 and complete Local 10 outside class by 8 Mar.",
-        extra=("Outside class / course closure", (("Lab evidence", "Verify", "Keep final security-group rules and relevant CloudWatch log events."), ("Local 10", "Submit", "Use the local lab and assigned Part; turn in by 8 Mar at 23:59."), ("Reflection", "Explain", "State what failed, what changed, and how the final state was checked.")), "Local 09 late submissions also close 8 Mar at 23:59.")),
+    dict(n=18, title="Check, fix, check again", aws="Cloud Security Foundations · Module 7", practice="Lab 7.1 · AWS Config and Lambda", local="Local 10 · C5R1 Part 2 / C5R2 Part 1", due="Last class · Local 10 due Mon 8 Mar, 23:59", concept=(
+        ("Check", "AWS Config looks at a setting and compares it with a rule."),
+        ("Fix", "A Lambda function can change the setting. Something must call the function."),
+        ("Check again", "A person opens the setting again and reads it.")),
+        check="In Lab 7.1, what calls the Lambda function? Find that step in the lab.", before="Read Module 7. C5R1: start Docker on your computer before class.", during="Do Lab 7.1. Write down the inbound rules three times: at the start, after your change, and at the end.", after="Do your Part of Local 10. Turn in Local 09 and Local 10 by Mon 8 Mar. No late work."),
 ]
 
 # Worksheet-specific topics that need explicit teaching before the local
@@ -152,11 +150,6 @@ SUPPLEMENTS = {
         ("Condition", "One more test", "The Allow works only if the condition also matches. Ask: who can pass this test?"),
         ("Safety switch", "Block Public Access", "S3 can block public access even when a bucket policy says Allow.")),
         "Read the whole statement: Principal, Action, Resource and Condition."),
-    18: ("Detect, remediate, verify", (
-        ("Config", "Evaluate", "A Config rule marks a resource compliant or noncompliant; that result does not itself change the resource."),
-        ("Lambda", "Enforce allowlist", "A configured route invokes remediation. Keep ports 80 and 443; remove disallowed inbound rules such as port 22."),
-        ("Check", "Inspect final rules", "A successful function run does not prove the rule set is safe. Compare before and after, then inspect logs.")),
-        "Local 10: trace each rule through the allowlist code before calling it a fix."),
 }
 
 
@@ -507,6 +500,40 @@ WEEK17_PLAIN = (
 )
 
 
+WEEK18_PLAIN = (
+    ('WORDS', 'Three words for today', (
+        ('Event or incident', 'Is it a problem?', 'An event is anything that happens. An incident is an event that harms our system or data. Someone must act.'),
+        ('Inbound rule', 'Who may come in?', 'A security group has a list of inbound rules. Each rule says what traffic may come in, and from where.'),
+        ('0.0.0.0/0', 'Everyone', 'This means every IPv4 address in the world. Look for it when you read a rule.')),
+     'Try it: a student logs in at 9 a.m. A stranger logs in as admin at 3 a.m. Event or incident?',
+     "TEACHER NOTE. Both are events. The second one is probably an incident: someone must act now. The IPv6 word for everyone is ::/0."),
+    ('LAB 7.1', 'Who does what in this lab?', (
+        ('AWS Config', 'Records and checks', 'It keeps a record of the settings. It checks them with a rule.'),
+        ('AWS Lambda', 'Runs our code', 'The code can change the security group, if its IAM role allows it.'),
+        ('CloudWatch Logs', 'Keeps the messages', 'The code writes messages here. Read the messages and their times.')),
+     'As you work, write one line for each: what did it do in my lab?',
+     "TEACHER NOTE. Do not say what starts the function. Let students find that step in the lab and write down its name. Follow the AWS Academy page for all lab steps."),
+    ('LAB 7.1', 'Nothing changed? Check three things', (
+        ('Time', 'Did you wait?', 'Config can need a few minutes to see a change. Logs can need 5 to 10 minutes.'),
+        ('Place', 'Right group, right Region?', 'Compare the security group name and the Region with the lab page.'),
+        ('Role', 'Is the code allowed?', 'Look at the IAM role step again. Did you save it?')),
+     'Refresh the page before you change anything. Then ask your teacher.',
+     "TEACHER NOTE. Times are from the AWS documentation: Config records on a best-effort basis; Lambda logs can take 5 to 10 minutes to appear. Follow the lab page if it says something different."),
+    ('LOCAL 10', 'Do only the Part for your room', (
+        ('C5R2', 'Part 1 · writing', 'Answer questions 1–5 in your own words. 2–4 sentences each. You do not need Docker.'),
+        ('C5R1', 'Part 2 · Docker', 'In the README, do A to C, then steps 0 to 7. Copy your commands and the results. Then answer 2b and 2c.'),
+        ('Everyone', 'Answer Sheet', 'Write in your Local10 Answer Sheet. Thai or English is fine. Say if you used AI.')),
+     'About 45–60 minutes at home. Your own words count, not perfect English.',
+     "HOMEWORK NOTE. The FLAG value is the same for everyone and gives no points. Your commands, results and explanation are what count. The local lab is a small model: it does not use AWS Config, Lambda or a real security group."),
+    ('FINISH', 'Before you leave this course', (
+        ('AWS Academy', 'Is everything done?', 'Open your grades. Check the Knowledge Checks, the labs and the Course Assessment.'),
+        ('Classroom', 'Local 09 and Local 10', 'Both close on Mon 8 Mar at 23:59. Check that you see "Turned in". No late work.'),
+        ('Your ideas', 'Tell your teacher', 'One thing that helped you. One thing to change for the next group.')),
+     'A missing score, or a problem? Write a private comment before Mon 8 Mar, 23:59. Thank you!',
+     "TEACHER NOTE. Use the Course Assessment date in Classroom. Ask for the feedback in the last five minutes."),
+)
+
+
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     shape.fill.solid()
@@ -606,14 +633,6 @@ def build_week(week):
     band(slide, "AWS work stays in AWS Academy · Local work stays in Classroom")
     notes(slide, week)
 
-    if extra := week.get("extra"):
-        title, items, message = extra
-        slide = base(prs, week, "OUTSIDE CLASS / CLOSURE", title, 4)
-        for i, (kicker, headline, body) in enumerate(items):
-            card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
-        band(slide, message)
-        notes(slide, week)
-
     if supplement := SUPPLEMENTS.get(number):
         title, items, message = supplement
         slide = base(prs, week, "LOCAL WORKSHEET LINK", title, len(prs.slides) + 1)
@@ -686,28 +705,13 @@ def build_week(week):
             band(slide, message)
             slide.notes_slide.notes_text_frame.text = note
 
-    if number in (12, 13, 14, 15, 16, 17):
-        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN, 15: WEEK15_PLAIN, 16: WEEK16_PLAIN, 17: WEEK17_PLAIN}[number]:
+    if number in (12, 13, 14, 15, 16, 17, 18):
+        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN, 15: WEEK15_PLAIN, 16: WEEK16_PLAIN, 17: WEEK17_PLAIN, 18: WEEK18_PLAIN}[number]:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
             band(slide, message)
             slide.notes_slide.notes_text_frame.text = note
-
-    if number == 18:
-        slide = base(prs, week, "LOCAL 10 · TRACE", "Which rules survive the condition?", len(prs.slides) + 1)
-        card(slide, .58, 3.78, "Input", "80 · 443 · 22", "The intended allowlist is {80, 443}; port 22 is open to everyone in the local starting state.")
-        card(slide, 4.77, 3.78, "Inverted test", "Keep port NOT in list", "The vulnerable function keeps 22 and removes 80/443. It can report success while leaving danger.", ORANGE)
-        card(slide, 8.96, 3.78, "Correct test", "Keep port IN list", "The fixed function keeps 80/443 and removes 22. Compare actual rules after the run.")
-        band(slide, "Trace the worksheet's supplied code by hand before answering Part 2b.")
-        notes(slide, week)
-
-        slide = base(prs, week, "LOCAL 10 · VERIFY", "A successful run is only one signal", len(prs.slides) + 1)
-        card(slide, .58, 3.78, "Detection", "Config evaluation", "A NON_COMPLIANT result reports a state; a separately configured path must invoke remediation.")
-        card(slide, 4.77, 3.78, "Safety", "Port 22 removed?", "Inspect the final security-group rules; a 200 response or Lambda log alone cannot prove this.", ORANGE)
-        card(slide, 8.96, 3.78, "Service", "80/443 still work?", "Check the intended access too. Removing safe rules while retaining SSH is a failed security outcome.")
-        band(slide, "Local Flask targets model rule logic; AWS Config inventory and timing are not simulated.")
-        notes(slide, week)
 
     OUT.mkdir(exist_ok=True)
     target = OUT / f"Week{number:02d}_Cloud_Course_Bridge.pptx"
