@@ -30,6 +30,10 @@ GREY = RGBColor(94, 102, 115)
 BORDER = RGBColor(213, 220, 228)
 WHITE = RGBColor(255, 255, 255)
 
+# Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
+# Add Weeks 11-17 here, and their new due dates below, when each deck is rebuilt.
+CLASS_DAYS = {9: date(2027, 1, 12)}
+
 # Each bridge fills the course-specific gap between the AWS Academy deck and
 # our own worksheet. The AWS module/lab remains the main teaching material.
 WEEKS = [
@@ -73,7 +77,7 @@ WEEKS = [
         ("Existing data", "Use a separate Batch Replication job for objects that predate the rule."),
         ("Recovery test", "Check destination versions and run a restore, not only the rule settings.")),
         check="Does enabling live replication copy two years of existing objects?", before="Open Module 9 and the S3 supplement's recovery slide.", during="Map a source-to-destination recovery path.", after="Submit the assigned Local 04 Part with a coverage check."),
-    dict(n=9, title="Scaling and cost exposure", aws="Cloud Foundations · Module 10", practice="Lab 6 · Load Balancing / Auto Scaling", local="Local 05 starts · C5R1 Part 1 / C5R2 Part 2", due="Local 05 due 11 Jan", concept=(
+    dict(n=9, title="Scaling and cost exposure", aws="Cloud Foundations · Module 10", practice="Lab 6 · Load Balancing / Auto Scaling", local="Local 05 starts · C5R1 Part 1 / C5R2 Part 2", due="Local 05 due 18 Jan", concept=(
         ("Traffic", "A public endpoint accepts requests that drive application work."),
         ("Scale", "Unrestricted expensive requests can keep adding capacity up to the configured limit."),
         ("Control", "Limit abusive demand, then verify ordinary requests still succeed.")),
@@ -307,6 +311,30 @@ WEEK8_PLAIN = (
 )
 
 
+# Plain-language add-on for Week 09 (original wording; no AWS Academy material).
+# Local 05 questions are posed only; model answers stay in the git-ignored key.
+WEEK9_PLAIN = (
+    ('PLAIN WORDS', 'Three parts that work together', (
+        ('Think of', 'Load balancer = the greeter', 'A greeter at a busy canteen sends each customer to an open counter. A load balancer sends each request to a server.'),
+        ('The list', 'Target group = the counters', 'This is the list of servers. The load balancer tests each one and normally sends requests only to healthy servers.'),
+        ('The manager', 'Auto Scaling group = staffing', 'The manager opens or closes counters. An Auto Scaling group adds or removes servers when demand changes.')),
+     'Request → load balancer → a healthy server in the target group',
+     "TEACHER NOTE (plain-language add-on for Week 09, supports AWS Lab 6 and Local 05). Walk through the canteen once: customer = request, greeter = load balancer, list of counters = target group, counter = EC2 instance, manager = Auto Scaling group. In Lab 6 ask students to point at each part on their own console. Be precise: the target group is a list plus health check settings, and it can hold unhealthy servers. The load balancer runs the checks and normally routes only to healthy targets. Local 05 Part 1 Q1 also asks what is lost with no target group: do not answer that here, only ask it. Own wording; no AWS Academy slides copied."),
+    ('PLAIN WORDS', 'How the group changes size', (
+        ('Three numbers', 'Minimum, desired, maximum', 'Desired is how many servers the group tries to run now. It must stay between the minimum and the maximum.'),
+        ('A signal', 'An alarm starts a rule', 'You set a goal, such as how busy the servers are on average. An alarm can start the rule that changes the group size.'),
+        ('Not instant', 'Give it a few minutes', 'A new server needs time to start and pass a test before it gets requests. When it is quiet, the group can remove servers.')),
+     'In Lab 6, find the three numbers first. Then watch the server count change.',
+     "TEACHER NOTE. Use this slide just before Task 5 of Lab 6, when students wait for the alarms. In Lab 6 the alarm triggers a scaling policy, and the policy changes the desired capacity. A new instance then needs time to launch and pass the load balancer's health check. Say aloud that Local 05 is a simulation: it is a counter in a small Flask app, it scales instantly, it only counts up, and it has no real load balancer. Local 05 Part 1 Q2 and Q3 ask what the minimum and maximum are for and what goes wrong with a very high maximum. This slide only says what the numbers are; let students write the reasons and the examples."),
+    ('CHECK YOURSELF', 'Questions for Local 05', (
+        ('C5R1 · Part 1', 'What would you lose?', 'Imagine a load balancer with a fixed list of servers and no target group. What becomes harder? Write it in your own words.'),
+        ('C5R2 · Part 2', 'What did the caller take?', 'Look at the app that asks for no key. It accepts every request and does not crash. So what did the caller use up?'),
+        ('Everyone', 'Check a claim', 'Someone says: "It scaled, so it worked." Is that always good news? Find evidence in your lab before you answer.')),
+     'Your own words, no answers here. Work on your assigned Part only.',
+     "TEACHER NOTE. The slide poses questions only. Model answers are in the instructor key (git-ignored), not here, because this deck is public. C5R1 does Part 1 (Conventional) and C5R2 does Part 2 (AIR-Sec); rooms swap at Local 06. Do not say how many keyed calls the fixed app accepts: Part 2c asks students to read that from their own terminal. Remind everyone: the request loop is only for the lab on your own computer, never a real site (ETHICS.md rules 1-2). Local 05 is due Mon 18 Jan 2027, 23:59; there is no Week 10 class, so 2b, 2c and any unfinished Part 1 answers are homework."),
+)
+
+
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     shape.fill.solid()
@@ -346,7 +374,7 @@ def base(prs, week, section, title, page):
     text(slide, f"CLOUD / WEEK {week['n']:02d} · {section}", .78, .45, 9.2, .35, 15, DARK_BLUE, True)
     text(slide, title, .58, 1.02, 11.1, .7, 37, NAVY, True)
     slide.shapes.add_picture(str(LOGO), Inches(10.97), Inches(.35), width=Inches(1.75))
-    day = date(2026, 11, 3) + timedelta(weeks=week["n"] - 1)
+    day = CLASS_DAYS.get(week["n"], date(2026, 11, 3) + timedelta(weeks=week["n"] - 1))
     text(slide, f"KOSEN-KMITL | 02005097 Cloud Infrastructure and Security · {day.strftime('%d %b %Y')}", .58, 7.12, 11.5, .2, 10.5, GREY)
     text(slide, str(page), 12.7, 7.12, .2, .2, 10.5, GREY, align=PP_ALIGN.RIGHT)
     return slide
@@ -462,6 +490,14 @@ def build_week(week):
 
     if number == 8:
         for section, title, cards, message, note in WEEK8_PLAIN:
+            slide = base(prs, week, section, title, len(prs.slides) + 1)
+            for i, (kicker, headline, body) in enumerate(cards):
+                card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
+            band(slide, message)
+            slide.notes_slide.notes_text_frame.text = note
+
+    if number == 9:
+        for section, title, cards, message, note in WEEK9_PLAIN:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
