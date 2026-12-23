@@ -31,8 +31,8 @@ BORDER = RGBColor(213, 220, 228)
 WHITE = RGBColor(255, 255, 255)
 
 # Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
-# Add Weeks 14-17 here, and their new due dates below, when each deck is rebuilt.
-CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2)}
+# Add Weeks 15-17 here, and their new due dates below, when each deck is rebuilt.
+CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9)}
 # Weeks with no class meeting: the footer shows this text instead of a class day.
 NO_CLASS = {10: "No class · homework 12–18 Jan 2027"}
 
@@ -105,11 +105,11 @@ WEEKS = [
         ("Network ACL", "A numbered list of rules on a subnet. It covers every server in that subnet."),
         ("Way in for admins", "The internet cannot connect straight to a private subnet. The lab shows two ways in.")),
         check="You cannot open the web page on a server. Which two lists of rules do you check?", before="Open Module 4. Sign in to AWS Academy and check that Lab 4.1 opens.", during="Do Lab 4.1. For each test, note from where, to where, and what happened.", after="Keep your notes for Local 07. C5R1: test Docker at home before Week 14."),
-    dict(n=14, title="NACL first-match reasoning", aws="Local workshop · CSF Module 4 recap", practice="NACL rule-order simulation", local="Local 07 · C5R1 Part 2 / C5R2 Part 1", due="Local 07 due 8 Feb", concept=(
-        ("Order", "Read NACL rules from the lowest rule number upward."),
-        ("Match", "The first matching allow or deny decides the packet."),
-        ("Verify", "Test both the blocked path and an intended permitted path.")),
-        check="Can a later deny undo an earlier broad allow?", before="Bring the Week 03 VPC diagram and Week 13 lab notes.", during="Run the local rule-order case and explain each decision.", after="Submit only your assigned Local 07 Part and its requested evidence."),
+    dict(n=14, title="NACL: the first match decides", aws="Module 4 recap · no AWS lab this week", practice="Workshop · which rule decides?", local="Local 07 · C5R1 Part 2 / C5R2 Part 1", due="Local 07 due Mon 15 Feb, 23:59", concept=(
+        ("Order", "Start at the lowest rule number and go up."),
+        ("Match", "The first rule that matches decides: allow or deny. Then stop."),
+        ("Check", "Test one source that must be blocked and one that must get in.")),
+        check="For every request, ask: which rule matches first?", before="Bring your Week 03 VPC diagram and Week 13 notes. C5R1: start the Local 07 apps once at home.", during="Trace rules together. Then start your Part of Local 07.", after="Finish your Part of Local 07 and turn in the answer sheet."),
     dict(n=15, title="KMS and data protection", aws="Cloud Security Foundations · Module 5", practice="Lab 5.1 · KMS (75 min)", local="Local 08 preview · C5R1 Part 2 / C5R2 Part 1", due="Local 08 due 22 Feb", concept=(
         ("Key", "Create and authorize a KMS key for the data-protection workflow."),
         ("Object", "Use the lab to observe S3 server-side encryption with KMS."),
@@ -413,6 +413,29 @@ WEEK13_PLAIN = (
      "TEACHER NOTE. These are likely causes, not proof. A timeout can also come from a missing route, no public address or a stopped instance. In the lab, a page that stops loading can be the expected result of the task, so ask students what the task wanted before they change a rule."),
 )
 
+# Week 14: read a range, trace a new rule list, read the local app's answer.
+# The practice rules differ from Local 07 on purpose, and this deck is public: no answers here.
+WEEK14_PLAIN = (
+    ('WORKSHOP', 'Is this address in the range?', (
+        ('Everyone', '0.0.0.0/0', 'Every IPv4 address is in this range: the internet, and your own servers too.'),
+        ('One subnet', '10.0.1.0/24', 'From 10.0.1.0 to 10.0.1.255. The first three numbers must be the same.'),
+        ('One address', '203.0.113.55/32', 'Only this one address. Change any number and it does not match.')),
+     'In our practice, a rule matches when the address is in the range and the port is the same.',
+     "TEACHER NOTE. In these exercises a rule matches on source range and port. Real NACL rules also check the protocol and can use a port range. Ask: is 10.0.2.9 in 10.0.1.0/24? (No.) Is it in 0.0.0.0/0? (Yes.)"),
+    ('PRACTICE', 'Which rule decides?', (
+        ('Rule 50', 'DENY 198.51.100.0/24', 'Port 80. The team wants to block this network.'),
+        ('Rule 60', 'ALLOW 0.0.0.0/0', 'Port 80. The team wants the public web page to open.'),
+        ('Rule 70', 'DENY 192.0.2.0/24', 'Port 80. The team wants to block this network too. They added it last.')),
+     'Trace port 80 from 198.51.100.7, 203.0.113.9 and 192.0.2.4. Which rule decides?',
+     "TEACHER NOTE. Work alone 3 minutes, then compare in pairs. The answers are in the instructor class script, not here. This is practice, not Local 07: the port, ranges and rule numbers are different on purpose."),
+    ('LOCAL 07', 'Read the answer from the app', (
+        ('HTTP 200', 'The app answered', 'It does not mean allowed. You also get 200 when the action is deny.'),
+        ('action', 'allow or deny', 'This is the decision. Read this word, not the HTTP number.'),
+        ('matched_rule_number', 'Which rule decided', 'The number of the first rule that matched. null means no rule matched, so deny.')),
+     'The app only checks a rule list. It sends no traffic to a database.',
+     "TEACHER NOTE. In Local 06, 403 meant not allowed. Here HTTP 200 comes with both allow and deny, so say this aloud. The model covers one inbound source and one port. It has no outbound rules, no reply traffic, no security group, no route and no NAT gateway."),
+)
+
 
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
@@ -593,8 +616,8 @@ def build_week(week):
             band(slide, message)
             slide.notes_slide.notes_text_frame.text = note
 
-    if number in (12, 13):
-        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN}[number]:
+    if number in (12, 13, 14):
+        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN}[number]:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
