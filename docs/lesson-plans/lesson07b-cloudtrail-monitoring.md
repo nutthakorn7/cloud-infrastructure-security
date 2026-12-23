@@ -2,11 +2,10 @@
 
 > **Schedule change (2026-12-15):** there is no Week 17 class meeting. AWS Academy Module 6,
 > Lab 6.1 and Local 09 are homework released on Tue 23 Feb 2027; Local 09 is due and closes
-> Mon 8 Mar 2027 at 23:59 with no late window. The in-class timings below are kept as a guide
-> for the homework.
+> Mon 8 Mar 2027 at 23:59 with no late window. The timings below are a guide for the homework.
 >
-> **Delivery policy (2026-11-11):** Week 17's 100-minute class is AWS Academy
-> Module 6 and Lab 6.1. Local 09 follows outside class. C5R2 completes Part 1 without
+> **Delivery policy (2026-11-11, updated 2026-12-23):** Local 09 follows AWS Academy
+> Module 6 and Lab 6.1, all at home. C5R2 completes Part 1 without
 > Docker; C5R1 completes Part 2 using the public Docker lab on each student's machine.
 > No personal `.env` or per-student flag is distributed. The marker is shared and earns
 > no points by itself. Grade the full evidence, explanation and viva when needed.
@@ -21,7 +20,7 @@ material is reproduced here; the bridge and simulation are described in our own 
 | **Attaches to (AWS lesson)** | AWS Academy Cloud Security Foundations Module 6 and Lab 6.1, *Monitoring and Alerting with CloudTrail and CloudWatch*. The lab covers CloudTrail delivery, SNS subscription, an EventBridge rule for security-group changes, a CloudWatch metric filter/alarm, and Logs Insights. The local failed-login case is a separate transfer exercise. |
 | **Kind** | HYBRID — small Docker lab for the aggregation-key concept; EventBridge/SNS subscription mechanics stay conceptual (`course-plan.md`) |
 | **Block** | 2 |
-| **Delivery** | Week 17 class: 10-minute briefing, 75-minute AWS lab, 15-minute debrief. Local 09: 45–60 minutes outside class after the AWS lab, due and closing Mon 8 Mar 2027 at 23:59 (since 2026-12-15 the whole lesson is homework from 23 Feb). |
+| **Delivery** | Homework from Tue 23 Feb 2027 (no Week 17 class): about 75 minutes for the AWS lab, then 45–60 minutes for Local 09, due and closing Mon 8 Mar 2027 at 23:59. |
 | **Lab folder** | `labs/lesson07b-cloudtrail-monitoring` |
 | **Slides** | Original [Week 17 course bridge](../../slides/weekly-bridges/output/Week17_Cloud_Course_Bridge.pptx); AWS Module 6 slides remain primary |
 | **Analogous bug class** | CWE-778 (Insufficient Logging) **adjacent** / detective-control logic error — "the control exists and runs, but its aggregation key silently excludes the real attack shape" (lab README) |
@@ -102,21 +101,21 @@ key does not match the threat, the control is decorative.
 **Students first complete Week 17's AWS work in their own Learner Lab.** Lab 6.1 uses
 CloudTrail, CloudWatch Logs, EventBridge, SNS, metric filters/alarms and Logs Insights
 for monitoring; its event example is a security-group change, not the local
-failed-login case. The AWS module, lab, Week 17 bridge slide 5 and the student
-README's concept bridge teach the additional aggregation-key reasoning before
-the worksheet is due.
+failed-login case. Week 17 bridge slide 5 introduces counting with an everyday example.
+The student README's concept bridge teaches the aggregation-key reasoning for failed
+logins before the worksheet is due.
 
-**For Local 09 after class:** C5R2 needs the README and Answer Sheet only. C5R1
+**For Local 09:** C5R2 needs the README and Answer Sheet only. C5R1
 needs Docker Desktop and `curl` on each student's own computer; the student
 downloads or updates the public repo. No instructor-hosted target, pre-built
 instructor container, personal `.env`, or private flag distribution is needed.
 The optional `exploit.py` requires `requests` on the host; the assessed steps
 use only `curl`. Students should check that ports 8111 and 8112 are free locally.
 
-## 4. Minute-by-minute add-on (AIR-Sec arm — Section B this block)
+## 4. Minute-by-minute add-on (AIR-Sec arm — C5R1)
 
 > **Pacing note.** The 45–60 minutes below are a suggested self-paced Local 09
-> sequence **outside** the 100-minute Week 17 AWS class. C5R2 uses §5 instead.
+> sequence at home, after AWS Lab 6.1. C5R2 uses §5 instead.
 
 Kick-off: students follow the README's **Step-by-step** (steps 0–6), which starts with
 `docker compose up -d --build` and gives every command with the output to expect. The optional
@@ -141,10 +140,9 @@ self-check is the README's "Run it" block (`python3 -m pip install requests`, th
 - A student who concludes "the vulnerable app's alerting is broken" has missed the point of the
   negative control. Send them back to 0:35–0:43: it alerts for repeated attempts against one pair.
 
-## 5. Conventional arm (outside class, no Docker) — C5R2
+## 5. Conventional arm (homework, no Docker) — C5R2
 
-Per the worksheet header, Block 2 reverses Block 1's assignment: **Section A = Conventional**,
-**Section B = AIR-Sec**. The Conventional arm does **worksheet Part 1 only** — five short-answer questions (2–4 sentences each, Thai or English)
+Per the worksheet header, **C5R2 = Conventional (Part 1)** and **C5R1 = AIR-Sec (Part 2)**. The Conventional arm does **worksheet Part 1 only** — five short-answer questions (2–4 sentences each, Thai or English)
 on the same concepts: the roles of CloudTrail, CloudWatch Logs metric filters and alarms, and EventBridge across log-to-metric and event-routing paths; what an
 aggregation key is and how two choices over the same log data change what is counted; password
 spray versus classic brute force and why both need different aggregation logic; whether a control
@@ -152,7 +150,7 @@ keyed on *username* alone would catch a one-IP/20-username spray and whether it 
 20 failed attempts for one username from 20 IPs (without inferring stolen credentials); and why an aggregation-key choice is a security
 bug rather than a tuning issue. No Docker target or AI-resilience layer is assigned to this
 arm; grade its writing. The same-week concept bridge supplies the failed-login case after
-AWS Lab 6.1, and students complete this Part outside class before the Local 09 deadline.
+AWS Lab 6.1, and students complete this Part before the Local 09 deadline.
 
 ## 6. Assessment
 

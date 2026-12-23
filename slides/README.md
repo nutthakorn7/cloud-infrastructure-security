@@ -1,6 +1,6 @@
 # Cloud Infrastructure and Security slides
 
-Each of the 18 teaching weeks has an original **course bridge** in [`weekly-bridges/output/`](weekly-bridges/output/). Each starts with three slides; Weeks 04, 09, 12, 17 and 18 add a worksheet-specific teaching slide, and Weeks 17–18 also cover outside-class work or course closure. Use the assigned AWS Academy module slides and lab as the main lesson. The bridge supplies the course-specific concept link, local worksheet handoff and class flow. It is not a replacement for the AWS deck.
+Each of the 18 teaching weeks has an original **course bridge** in [`weekly-bridges/output/`](weekly-bridges/output/). Each starts with three slides; some weeks add short plain-English teaching slides, Weeks 10 and 17 are homework decks (no class meeting), and Week 18 also covers course closure. Use the assigned AWS Academy module slides and lab as the main lesson. The bridge supplies the course-specific concept link, local worksheet handoff and class flow. It is not a replacement for the AWS deck.
 
 The AWS Academy PPTX/PDF files remain in the authorized Classroom/AWS Academy locations. Their licensing notice prohibits copying them into this repository. No AWS Academy slide or lab instruction is reproduced in these bridges.
 

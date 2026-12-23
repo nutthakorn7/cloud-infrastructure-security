@@ -34,7 +34,7 @@ WHITE = RGBColor(255, 255, 255)
 # Add Weeks 17-18 here, and their new due dates below, when each deck is rebuilt.
 CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9), 15: date(2027, 2, 16), 16: date(2027, 2, 23)}
 # Weeks with no class meeting: the footer shows this text instead of a class day.
-NO_CLASS = {10: "No class · homework 12–18 Jan 2027"}
+NO_CLASS = {10: "No class · homework 12–18 Jan 2027", 17: "No class · homework 23 Feb–8 Mar 2027"}
 
 # Each bridge fills the course-specific gap between the AWS Academy deck and
 # our own worksheet. The AWS module/lab remains the main teaching material.
@@ -120,12 +120,12 @@ WEEKS = [
         ("Protect", "The KMS key locks the data key. The KMS key stays inside AWS KMS."),
         ("Open later", "In our example, S3 asks KMS every time it opens the file.")),
         check="Follow the keys: where is each one after every step?", before="Bring your Lab 5.1 notes. C5R1: check the last digit of your student ID.", during="Act out the key steps in groups of three. Then start your Part of Local 08.", after="Turn in Local 08 by Mon 1 Mar. New homework: Module 6, Lab 6.1 and Local 09."),
-    dict(n=17, title="Monitoring and alerting", aws="Cloud Security Foundations · Module 6", practice="Lab 6.1 · CloudTrail / CloudWatch (75 min)", local="Local 09 · C5R1 Part 2 / C5R2 Part 1", due="Local 09 due 1 Mar", concept=(
-        ("Record", "CloudTrail records the relevant API change."),
-        ("Detect", "EventBridge or a CloudWatch metric filter matches the event."),
-        ("Notify", "SNS delivery needs a confirmed subscription; inspect alarm and log evidence.")),
-        check="Does a CloudTrail trail by itself send an email alert?", before="Open Module 6 and confirm access to an email inbox for the SNS step.", during="Complete Lab 6.1; capture the event, rule and alert evidence.", after="Use the Local 09 slides and lab outside class; submit by 1 Mar.",
-        extra=("Outside the Week 17 class", (("Local 09", "Apply the detector model", "Study slides 5–7, then complete only your assigned Part outside class."), ("Module 8", "Bridge work", "Use the assigned LMS material to finish the security course sequence."), ("AWS Academy", "Course Assessment", "Take it under LMS instructions; check the deadline in Classroom.")), "Local 09 due 1 Mar; late submissions close 8 Mar at 23:59.")),
+    dict(n=17, title="Watch, count and alert", aws="Cloud Security Foundations · Module 6", practice="Lab 6.1 · CloudTrail and CloudWatch (about 75 min)", local="Local 09 · C5R1 Part 2 / C5R2 Part 1", due="No class this week · Local 09 due Mon 8 Mar, 23:59", concept=(
+        ("Record", "CloudTrail writes down who did what, and when."),
+        ("Match", "A rule or a filter looks for one kind of event."),
+        ("Tell", "Amazon SNS sends an email, so a person can check what happened.")),
+        check="If CloudTrail only writes records, who tells you that something happened?", before="Read Module 6. Open Lab 6.1 and check that you can read your email.", during="Do Lab 6.1 step by step. Do each test in the lab and look for the alert.", after="Read the Local 09 README. Do your Part and turn in by Mon 8 Mar. No late work.",
+        practice_label="At home", flow_section="HOMEWORK", flow_labels=("First", "Then", "Last")),
     dict(n=18, title="Config and Lambda remediation", aws="Cloud Security Foundations · Module 7", practice="Lab 7.1 · Config / Lambda (75 min)", local="Local 10 · C5R1 Part 2 / C5R2 Part 1", due="Local 10 closes 8 Mar", concept=(
         ("Observe", "AWS Config records the security-group configuration change."),
         ("Remediate", "A separately configured response invokes Lambda to restore intended inbound rules."),
@@ -152,11 +152,6 @@ SUPPLEMENTS = {
         ("Condition", "One more test", "The Allow works only if the condition also matches. Ask: who can pass this test?"),
         ("Safety switch", "Block Public Access", "S3 can block public access even when a bucket policy says Allow.")),
         "Read the whole statement: Principal, Action, Resource and Condition."),
-    17: ("Choose what the detector counts", (
-        ("Pair", "IP + username", "A threshold on each pair can miss a spray that tries many usernames once from one IP."),
-        ("Spray", "Group by source", "The local detector groups by source IP to see many usernames from the same origin."),
-        ("Brute force", "Group by username", "Counting attempts for one username detects a different pattern. Test both patterns against the rule.")),
-        "Local 09 simulates grouping; avoid high-cardinality CloudWatch metric dimensions in production."),
     18: ("Detect, remediate, verify", (
         ("Config", "Evaluate", "A Config rule marks a resource compliant or noncompliant; that result does not itself change the resource."),
         ("Lambda", "Enforce allowlist", "A configured route invokes remediation. Keep ports 80 and 443; remove disallowed inbound rules such as port 22."),
@@ -478,6 +473,40 @@ WEEK16_PLAIN = (
 )
 
 
+WEEK17_PLAIN = (
+    ('WORDS', 'Five words for this week', (
+        ('Log', 'A written record', 'It says what happened. Example: "Jane changed a security group at 10:05."'),
+        ('Metric and alarm', 'A number and a limit', 'A metric is a number over time. An alarm checks that number against a limit.'),
+        ('Rule and topic', 'Match, then send', 'An EventBridge rule matches an event. An SNS topic sends the message to your email.')),
+     'In Lab 6.1, a rule watches for a change to a security group. Find it in the lab.',
+     "HOMEWORK NOTE. Local 09 is a separate exercise about failed logins. Do not copy lab text into Local 09."),
+    ('COUNTING', 'Same records, two ways to count', (
+        ('Records', '12 lunch orders', 'The canteen writes one line for each order: the food and the time.'),
+        ('Count by food', 'Rice 5 · Noodles 4 · Soup 3', 'You get three numbers, one for each food.'),
+        ('Count by hour', '11:00 = 2 · 12:00 = 10', 'You get two numbers, one for each hour.')),
+     'The 12 orders did not change. Which count helps the cook buy food?',
+     "HOMEWORK NOTE. The thing you count by (food or hour) is called the aggregation key. The count by food helps the cook buy food. The count by hour helps the canteen plan its staff. This is an everyday example, not a Local 09 answer."),
+    ('LAB 6.1', 'No alert? Check these three', (
+        ('Email', 'Did you confirm?', 'AWS sends you a confirmation email. Click the link in it. Before that, no alert can arrive.'),
+        ('Order', 'Filter first, test second', 'A metric filter counts only new events. Do the lab test again after the filter is ready.'),
+        ('Time', 'Did you wait?', 'Logs need about 5 minutes, sometimes more. An alarm sends email only when its state changes.')),
+     'Still no alert? Ask in a private comment, or bring a screenshot to class on Tue 2 Mar.',
+     "HOMEWORK NOTE. CloudTrail logging must be on. Times are from the AWS documentation (about 5 minutes on average, not guaranteed). Follow the lab page in AWS Academy if it says something different. Hide keys, passwords and account numbers in screenshots."),
+    ('LOCAL 09', 'Do only the Part for your room', (
+        ('C5R2', 'Part 1 · writing', 'Answer questions 1–5 in your own words. 2–4 sentences each. You do not need Docker.'),
+        ('C5R1', 'Part 2 · Docker', 'Follow the README steps 0–6. Copy your commands and the results. Then answer 2b in your own words.'),
+        ('Everyone', 'Answer Sheet', 'Write in your Local09 Answer Sheet. Thai or English is fine. Say if you used AI.')),
+     'C5R1: start Docker before Tue 2 Mar. If it does not work, you can still ask in class.',
+     "HOMEWORK NOTE. The FLAG value is the same for everyone and gives no points. Your commands, results and explanation are what count."),
+    ('DATES', 'Three dates to remember', (
+        ('Mon 1 Mar', 'Local 08', 'Turn in by 23:59.'),
+        ('Tue 2 Mar', 'Last class', 'We do Lab 7.1. Module 8 and the Course Assessment are planned by this date.'),
+        ('Mon 8 Mar', 'Local 09 and Local 10', 'Classroom closes both at 23:59. No late work after that.')),
+     'See a different date in AWS Academy? Tell your teacher early.',
+     "HOMEWORK NOTE. Local 10 starts in the last class. AWS Academy work is turned in inside AWS Academy, not in Classroom."),
+)
+
+
 def rect(slide, x, y, w, h, fill=WHITE, line=BORDER, line_pt=0.8):
     shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     shape.fill.solid()
@@ -657,28 +686,13 @@ def build_week(week):
             band(slide, message)
             slide.notes_slide.notes_text_frame.text = note
 
-    if number in (12, 13, 14, 15, 16):
-        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN, 15: WEEK15_PLAIN, 16: WEEK16_PLAIN}[number]:
+    if number in (12, 13, 14, 15, 16, 17):
+        for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN, 15: WEEK15_PLAIN, 16: WEEK16_PLAIN, 17: WEEK17_PLAIN}[number]:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
             for i, (kicker, headline, body) in enumerate(cards):
                 card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
             band(slide, message)
             slide.notes_slide.notes_text_frame.text = note
-
-    if number == 17:
-        slide = base(prs, week, "LOCAL 09 · EVENT PATHS", "Two ways to turn an event into an alert", len(prs.slides) + 1)
-        card(slide, .58, 3.78, "Event route", "CloudTrail → EventBridge", "A rule matches a relevant event and sends it to a target such as SNS.")
-        card(slide, 4.77, 3.78, "Metric route", "Logs → metric → alarm", "A CloudWatch Logs filter counts matching events; an alarm evaluates the metric and can notify.", ORANGE)
-        card(slide, 8.96, 3.78, "Compare", "Separate paths", "CloudTrail records the action. EventBridge and a metric alarm need not be one serial pipeline.")
-        band(slide, "Use the AWS lab for the real service setup; Local 09 studies the counting choice.")
-        notes(slide, week)
-
-        slide = base(prs, week, "LOCAL 09 · COUNTING", "The same events, different counts", len(prs.slides) + 1)
-        card(slide, .58, 3.78, "Spray", "20 names · one IP", "One failure per name: pair and username counters stay at 1; a source-IP counter reaches 20.")
-        card(slide, 4.77, 3.78, "Distributed guesses", "One name · 20 IPs", "One failure per IP: pair and source-IP counters stay at 1; a username counter reaches 20.", ORANGE)
-        card(slide, 8.96, 3.78, "Scope", "A simulation", "The local app resets a streak on success. A real metric filter counts matching events in an alarm window.")
-        band(slide, "A running detector can miss an attack when its grouping key does not match the threat.")
-        notes(slide, week)
 
     if number == 18:
         slide = base(prs, week, "LOCAL 10 · TRACE", "Which rules survive the condition?", len(prs.slides) + 1)
