@@ -1,7 +1,8 @@
 # Cloud Infrastructure & Security (02005097) — Course Plan
 
-> **Teaching status: prepared for the 18-week Classroom delivery. Research status: protocol
-> review pending before data from the revised assessment is used in confirmatory analysis.**
+> **Teaching status: prepared for the 18-week Classroom delivery (15 teaching classes and one
+> mock exam session). Research status: protocol review pending before data from the revised
+> assessment is used in confirmatory analysis.**
 > This is the third arm of the preregistered study
 > (`software-security/instructor/research/preregistration.md` §3, where this course is named
 > "Cloud Infra & Security"). Read this whole file before touching any lesson: the AWS Academy
@@ -14,8 +15,9 @@
 `software-security` and `security-cryptography` are both from-scratch, fully-owned 19-week
 courses: every lab, every assessment, every line of teaching material is ours. This course is
 not that. It **wraps AWS Academy's official, licensed Cloud Foundations + Cloud Security
-Foundations curriculum** — 1 credit, ~15 lessons, run mostly through AWS's own Learner Lab
-sandboxes, Knowledge Checks, and exams. Per the existing course's own reflection notes
+Foundations curriculum** — 1 credit, ~15 lessons, run mostly through AWS Academy's own guided
+labs (inside those two courses; there is no separate Learner Lab course), Knowledge Checks, and
+exams. Per the existing course's own reflection notes
 (`Lesson 15 ~ reflection.pdf`, read from the source Drive folder), **40% of the final grade is
 AWS-graded assignments** (6 Cloud Foundations items + 7 Cloud Security Foundations items),
 identical in content for every student regardless of section.
@@ -42,10 +44,10 @@ Two facts settle how this course has to be built:
 Because ~40% of the grade runs on AWS's own auto-graded machinery, that portion **cannot** be the
 manipulated variable — it's identical for every student in every section already. So:
 
-- **Shared baseline (same for both sections, both blocks, untouched):** the AWS Academy Learner
-  Lab activities themselves, their Knowledge Checks, and their auto-grading. This is "the full
-  teaching" every student gets, matching preregistration §3's framing ("both sections get the
-  full teaching — only the assessment format ... differs").
+- **Shared baseline (same for both sections, both blocks, untouched):** the AWS Academy guided
+  labs themselves (inside the two AWS Academy courses), their Knowledge Checks, and their
+  auto-grading. This is "the full teaching" every student gets, matching preregistration §3's
+  framing ("both sections get the full teaching — only the assessment format ... differs").
 - **The manipulated layer (this is what AIR-Sec vs Conventional actually varies):** an
   **assessment artifact bolted onto specific lesson topics**, built entirely by us, never touching
   an AWS file:
@@ -133,14 +135,45 @@ Local 09 become homework released on 23 Feb. Local due dates (Mon 23:59): Local 
 with no late window ("Close submissions after due date" is on), like Local 10. Class time falls to
 16 × 100 minutes: Block 1 has 9 meetings (Weeks 1–9) and Block 2 has 7 (Weeks 11–16 and 2 Mar),
 so include this dose imbalance in the protocol review.
+*Superseded in part on 2027-01-01: the next block replaces the lines here about the Week 16 class
+on 23 Feb, the homework release on 23 Feb, the last class on 2 Mar and the meeting count.*
+
+**Schedule change (owner decision, 2027-01-01).** Teaching ends on Tue 23 Feb 2027. Tue 2 Mar 2027
+is a mock exam in the normal class time. This block replaces the last-class lines of the
+2026-12-15 block above. The rest of that block still holds: no class on 29 Dec 2026 or 5 Jan
+2027, Week 09 on 12 Jan 2027, Week 10 as homework, the Local due dates, and Local 09 closing at
+its due time.
+
+- **Week 15 class, Tue 16 Feb 2027 (date unchanged):** Security Module 5 and AWS Lab 5.1. The last
+  15 minutes are a short debrief, the key words, and the homework briefing for Weeks 16 and 17.
+- **Week 16 has no class meeting.** The KMS key ideas (Week 16 slides) and Local 08 are homework
+  from Tue 16 Feb 2027. In the 2026-12-15 plan this was a class on Tue 23 Feb 2027.
+- **Week 17 has no class meeting, as before.** Its homework (Security Module 6, AWS Lab 6.1 and
+  Local 09) now starts on Tue 16 Feb 2027 (was 23 Feb). Students are told: "If you can, finish
+  Module 6 and Lab 6.1 before the class on Tue 23 Feb 2027." This is an aim, not a deadline.
+- **Week 18 class moves to Tue 23 Feb 2027 (was Tue 2 Mar 2027). It is the last teaching class:**
+  Security Module 7, AWS Lab 7.1 in class, the start of Local 10, and the course closing.
+- **Tue 2 Mar 2027 is a mock exam in the normal class time** (C5R1 12:40, C5R2 14:35), with no new
+  teaching. Details will follow.
+- **Due dates do not change** (all 23:59): Local 08 Mon 1 Mar 2027; Local 09, Local 10 and the
+  Security Foundations Course Assessment Mon 8 Mar 2027. Local 09 and Local 10 still close at the
+  due time. Students still finish all AWS Cloud Security Foundations modules and labs by Tue
+  2 Mar 2027.
+- **Meeting count:** class time falls to 15 teaching classes × 100 minutes (was 16). Block 1 has 9
+  (Weeks 1–9) and Block 2 has 6 (Weeks 11–15 and Week 18), plus one mock exam session on Tue
+  2 Mar 2027, which is not a teaching class. Include this larger dose imbalance in the protocol
+  review.
 
 **Time reduction (owner decision, 2026-11-11).** Deliver the course in the scheduled meetings;
 do not add make-up classes or present the after-class Local work as supervised minutes.
-Since 2026-12-15 the Week 17 plan below is homework, not a class, and the Week 18 plan runs on
-Tue 2 Mar 2027. Week 17 uses 10 minutes of briefing, 75 minutes for AWS Lab 6.1, and 15 minutes for
+Since 2026-12-15 the Week 17 plan below is homework, not a class. Since 2027-01-01 that homework
+starts on Tue 16 Feb 2027, and the Week 18 plan runs on Tue 23 Feb 2027, the last teaching class
+(in the 2026-12-15 plan it ran on Tue 2 Mar 2027, which is now a mock exam session).
+Week 17 uses 10 minutes of briefing, 75 minutes for AWS Lab 6.1, and 15 minutes for
 event/alert verification and debrief. After class, students study Security Module 8,
 complete the Security Foundations Course Assessment by Mon 8 March 2027, 23:59 (moved from 2 March
-on 23 December 2026, because Lab 7.1 is done in class on 2 March),
+on 23 December 2026, when Lab 7.1 was planned for the class on 2 March; the 8 March date did not
+change on 2027-01-01),
 and spend about 45–60 minutes on Local 09. The accessible AWS Academy teaching view did not
 display a due date for that assessment on 11 November 2026; check the current LMS availability
 and any learner-specific deadline before the Week 17 Draft is posted.
@@ -148,7 +181,8 @@ Week 18 uses 10 minutes of briefing, 75 minutes for AWS Lab 7.1, 10 minutes for
 security-group verification and key misconceptions, and 5 minutes for verbal feedback and
 closure. After class, students spend
 about 45–60 minutes on Local 10. The official Excel syllabus remains read-only and still
-describes the earlier 20-meeting plan; the 18-meeting delivery should be recorded through the
+describes the earlier 20-meeting plan; the change in delivery (since 2027-01-01: 15 teaching
+classes and one mock exam session) should be recorded through the
 institution's own syllabus process, without claiming the outside-class work as class time.
 
 ## All 10 lesson topics — built and verified
@@ -241,7 +275,8 @@ protocol and any amendment requirements are checked.
 ## Open / not yet done
 
 - Check the approved research protocol and consent against the revised evidence/viva assessment,
-  shared AWS baseline, and 10-week/8-week block doses; record the effective dates and complete
+  shared AWS baseline, and 10-week/8-week block doses (since 2027-01-01: 9 class meetings in
+  Block 1 and 6 teaching classes in Block 2); record the effective dates and complete
   any required amendment before using affected data for confirmatory analysis.
 - Pilot and review the H2/H3 instruments as described above before making confirmatory claims.
 

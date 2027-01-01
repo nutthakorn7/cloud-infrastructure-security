@@ -18,7 +18,7 @@ repository actually controls.
 | Course code | 02005097 |
 | Credits | 1 |
 | Level | Undergraduate |
-| Baseline curriculum | AWS Academy **Cloud Foundations** + **Cloud Security Foundations** (~15 lessons), delivered through AWS's own Learner Lab sandboxes, Knowledge Checks and auto-graded assessments |
+| Baseline curriculum | AWS Academy **Cloud Foundations** + **Cloud Security Foundations** (~15 lessons), delivered through AWS Academy's own guided labs (inside these two courses), Knowledge Checks and auto-graded assessments |
 | This repository | 10 original add-on lessons (45–60 min each; one 60–90 min) layered onto specific AWS lesson topics |
 | Instructors | Nutthakorn Chalaemwongwan · Shinya Oyama (co-taught) |
 | Semester / Year | AY2026S2 |
@@ -99,7 +99,7 @@ smaller demonstrable exploit plus conceptual material; CONCEPTUAL = analysis wit
 | 5 | S3 static hosting + Lambda/SNS — public-write bucket policy | LAB | 1 | `labs/lesson05-s3-static-site-lambda-sns` | 2, 3 |
 | Lab 6 | Load balancing & auto-scaling under load | HYBRID | 1 | `labs/lesson06-load-balancing-autoscaling` | 2, 3 |
 | 7 | IAM privilege escalation — identity vs. resource policy evaluation | LAB | 2 | `labs/lesson07-iam-policy-evaluation` | 1, 2, 3 |
-| 7 (2nd topic) | AWS Module 6/Lab 6.1 monitoring as homework from 23 Feb 2027 (no Week 17 meeting since 2026-12-15); local failed-login aggregation case after the lab | HYBRID | 2 | `labs/lesson07b-cloudtrail-monitoring` | 2, 3 |
+| 7 (2nd topic) | AWS Module 6/Lab 6.1 monitoring as homework from Tue 16 Feb 2027 (no Week 17 meeting since 2026-12-15; start moved from 23 Feb on 2027-01-01); local failed-login aggregation case after the lab | HYBRID | 2 | `labs/lesson07b-cloudtrail-monitoring` | 2, 3 |
 | 10 | VPC networking — subnets, NAT, security groups vs. network ACLs | HYBRID | 2 | `labs/lesson10-vpc-networking` | 2, 3 |
 | 11 | S3 SSE-KMS — envelope encryption and key-disable blast radius | CONCEPTUAL | 2 | `labs/lesson11-kms-envelope-encryption` | 1, 4 |
 | 13 | Weeks 7–8: Cloud Foundations Module 8/RDS lab, then Module 9; original S3 supplement for Local 04 versioning, lifecycle and replication (older “Cafe” challenge is not assigned) | CONCEPTUAL | 1 | `labs/lesson13-s3-versioning-lifecycle-replication` | 1, 4 |
@@ -108,25 +108,34 @@ smaller demonstrable exploit plus conceptual material; CONCEPTUAL = analysis wit
 
 Block assignment follows the preregistration: **Section A** = Block 1 AIR-Sec / Block 2
 Conventional; **Section B** = the reverse. Blocks follow the half of term (2026-10-31): Block 1 = Weeks 1–10,
-Block 2 = Weeks 11–18 (the term has 18 meetings; the planned Weeks 19–20 fold into Weeks 17–18,
-2026-11-01), which puts Lesson 13 in Block 1 and Lesson 7 (IAM) in Block 2. Section A = C5R2,
+Block 2 = Weeks 11–18 (the term calendar has 18 Tuesdays; the planned Weeks 19–20 fold into Weeks
+17–18, 2026-11-01; the number of class meetings is in the next paragraph), which puts Lesson 13 in
+Block 1 and Lesson 7 (IAM) in Block 2. Section A = C5R2,
 Section B = C5R1 (random draw, `course-plan.md`).
 
 The institutional syllabus still describes 20 × 100 minutes. The approved delivery calendar had
-18 × 100-minute Tuesday meetings; after the 2026-12-15 schedule change it has 16 (no class on
-29 Dec 2026, 5 Jan 2027 or in Week 10, and Weeks 17–18 merged into 2 Mar 2027), with no make-up
-meetings planned. Security Module 8 and its
-Course Assessment are outside-class Academy work; Local 09 (homework from 23 Feb) and Local 10 (after the
-2 Mar class) each take about 45–60 minutes outside class. These activities are not counted as additional
-class minutes. See [course-plan.md](../course-plan.md) for the reduced-time delivery decision
-and final submission dates. The institutional workbook is read-only in this project.
+18 × 100-minute Tuesday meetings; after the 2026-12-15 schedule change it had 16 (no class on
+29 Dec 2026, 5 Jan 2027 or in Week 10, and Weeks 17–18 merged into 2 Mar 2027). Since the
+2027-01-01 schedule change it has 15 teaching classes: 9 in Block 1 (Weeks 1–9) and 6 in Block 2
+(Weeks 11–15 and Week 18). The last teaching class is Week 18 on Tue 23 Feb 2027 (Security
+Module 7, AWS Lab 7.1, course closing). Tue 2 Mar 2027 is a mock exam session in the normal class
+time, with no new teaching; details will follow. Week 16 (KMS key ideas, Local 08) and Week 17
+(Security Module 6, AWS Lab 6.1, Local 09) have no class meeting and are homework from Tue 16 Feb
+2027. No make-up meetings are planned. Security Module 8 and its
+Course Assessment are outside-class Academy work; Local 08 and Local 09 (homework from Tue 16 Feb
+2027) and Local 10 (released in the Tue 23 Feb 2027 class, done after it) each take about 45–60
+minutes outside class. These activities are not counted as additional class minutes. Due dates
+did not change on 2027-01-01: Local 08 Mon 1 Mar 2027; Local 09, Local 10 and the Course
+Assessment Mon 8 Mar 2027, all 23:59. See [course-plan.md](../course-plan.md) for the
+reduced-time delivery decision and final submission dates. The institutional workbook is
+read-only in this project.
 
 ## 7. Teaching and learning methods
 
-- **AWS Academy lab first, add-on second.** Students complete the real Learner Lab — that is where
-  the AWS console, its UI and its guard-rails are learned. The add-on then attacks and fixes the
-  same idea locally, without an account, so the security reasoning is exercised rather than the
-  click-path.
+- **AWS Academy lab first, add-on second.** Students complete the real AWS Academy guided lab
+  first — that is where the AWS console, its UI and its guard-rails are learned. The add-on then
+  attacks and fixes the same idea locally, without an account, so the security reasoning is
+  exercised rather than the click-path.
 - **Attributable evidence.** Public Docker labs use shared demonstration markers. The student's
   Classroom submission contains the complete commands, before/after results, and explanation;
   a live spot-check tests whether the student can reproduce and explain the result. Conceptual
@@ -162,7 +171,9 @@ Letter-grade bands follow the institution's scale: ⬚.
 ## 10. Resources
 
 - This repository: 10 add-on lessons with runnable local targets.
-- AWS Academy Learner Lab (the baseline curriculum) — accessed through AWS, never mirrored here.
+- AWS Academy courses Cloud Foundations and Cloud Security Foundations, with their guided labs
+  (the baseline curriculum) — accessed through AWS, never mirrored here. There is no separate
+  Learner Lab course.
 - Docker Desktop on the student's own machine for every add-on lab.
 - Rules of engagement: [ETHICS.md](../ETHICS.md) · Submission: [SUBMISSION.md](../SUBMISSION.md)
 

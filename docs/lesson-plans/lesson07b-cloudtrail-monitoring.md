@@ -8,7 +8,7 @@ detailed teaching plan offline. AWS Academy material is not copied here.
 | Course | Cloud Infrastructure and Security (02005097) |
 | Lab folder | [`labs/lesson07b-cloudtrail-monitoring`](../../labs/lesson07b-cloudtrail-monitoring/) |
 | First, in AWS Academy | Cloud Security Foundations Module 6 and Lab 6.1, *Monitoring and Alerting with CloudTrail and CloudWatch* |
-| When | Homework from Tue 23 Feb 2027. There is no Week 17 class |
+| When | Homework from Tue 16 Feb 2027. There is no Week 17 class. If you can, finish Module 6 and Lab 6.1 before the class on Tue 23 Feb 2027. Finish all AWS Academy Cloud Security Foundations modules and labs by Tue 2 Mar 2027 |
 | Time for the local work | about 75 minutes for Lab 6.1, then 45–60 minutes for Local 09 |
 | Rooms | C5R1 does Part 2 · C5R2 does Part 1 |
 | Points | 6 (Technical 5 / Interdisciplinary 1), out of the 60 Local points |
@@ -28,7 +28,7 @@ detailed teaching plan offline. AWS Academy material is not copied here.
 
 - Read Module 6 and do Lab 6.1.
 - Read the Week 17 concept bridge in the lab README.
-- Part 2 only: check Docker before Tue 2 Mar, so you can still ask in class.
+- Part 2 only: check Docker before Tue 23 Feb 2027, so you can still ask in the last teaching class.
 
 ## Time plan
 

@@ -31,9 +31,11 @@ BORDER = RGBColor(213, 220, 228)
 WHITE = RGBColor(255, 255, 255)
 
 # Weeks whose class day moved in the 15 Dec 2026 schedule change (course-plan.md).
-CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9), 15: date(2027, 2, 16), 16: date(2027, 2, 23), 18: date(2027, 3, 2)}
+# 1 Jan 2027 change: teaching ends on Tue 23 Feb 2027. Week 16 has no class meeting,
+# Week 18 (the last teaching class) moves from 2 Mar to 23 Feb, and Tue 2 Mar is a mock exam.
+CLASS_DAYS = {9: date(2027, 1, 12), 11: date(2027, 1, 19), 12: date(2027, 1, 26), 13: date(2027, 2, 2), 14: date(2027, 2, 9), 15: date(2027, 2, 16), 18: date(2027, 2, 23)}
 # Weeks with no class meeting: the footer shows this text instead of a class day.
-NO_CLASS = {10: "No class · homework 12–18 Jan 2027", 17: "No class · homework 23 Feb–8 Mar 2027"}
+NO_CLASS = {10: "No class · homework 12–18 Jan 2027", 16: "No class · homework 16 Feb–1 Mar 2027", 17: "No class · homework 16 Feb–8 Mar 2027"}
 
 # Each bridge fills the course-specific gap between the AWS Academy deck and
 # our own worksheet. The AWS module/lab remains the main teaching material.
@@ -78,11 +80,11 @@ WEEKS = [
         ("Existing data", "Use a separate Batch Replication job for objects that predate the rule."),
         ("Recovery test", "Check destination versions and run a restore, not only the rule settings.")),
         check="Does enabling live replication copy two years of existing objects?", before="Open Module 9 and the S3 supplement's recovery slide.", during="Map a source-to-destination recovery path.", after="Submit the assigned Local 04 Part with a coverage check."),
-    dict(n=9, title="Scaling and cost exposure", aws="Cloud Foundations · Module 10", practice="Lab 6 · Load Balancing / Auto Scaling", local="Local 05 starts · C5R1 Part 1 / C5R2 Part 2", due="Local 05 due 18 Jan", concept=(
+    dict(n=9, title="Scaling and cost exposure", aws="Cloud Foundations · Module 10", practice="Lab 6 · Load Balancing / Auto Scaling", local="Local 05 starts · C5R1 Part 1 / C5R2 Part 2", due="Local 05 due Mon 18 Jan, 23:59", concept=(
         ("Traffic", "A public endpoint accepts requests that drive application work."),
         ("Scale", "Unrestricted expensive requests can keep adding capacity up to the configured limit."),
         ("Control", "Limit abusive demand, then verify ordinary requests still succeed.")),
-        check="What evidence shows the fix limits load without breaking legitimate use?", before="Open Module 10 and the scaling lab.", during="Run the AWS lab, then compare local load and cost outcomes.", after="Begin your assigned Local 05 Part; keep request and response evidence."),
+        check="What evidence shows the fix limits load without breaking legitimate use?", before="Open Module 10 and the scaling lab.", during="Do the AWS lab. Then start Local 05.", after="Finish your assigned Local 05 Part at home by Mon 18 Jan, 23:59. Keep request and response evidence."),
     dict(n=10, title="Foundations completion", aws="Cloud Foundations · Course Assessment", practice="Review weak topics, then take the Course Assessment", local="Finish Local 05 · C5R1 Part 1 / C5R2 Part 2", due="No class this week · Local 05 and Course Assessment due 18 Jan", concept=(
         ("Review", "Use the AWS modules and graded-lab feedback to find weak topics."),
         ("Assessment", "Complete the Course Assessment in AWS Academy under its LMS rules."),
@@ -109,27 +111,32 @@ WEEKS = [
         ("Match", "The first rule that matches decides: allow or deny. Then stop."),
         ("Check", "Test one source that must be blocked and one that must get in.")),
         check="For every request, ask: which rule matches first?", before="Bring your Week 03 VPC diagram and Week 13 notes. C5R1: start the Local 07 apps once at home.", during="Trace rules together. Then start your Part of Local 07.", after="Finish your Part of Local 07 and turn in the answer sheet."),
-    dict(n=15, title="KMS and data protection", aws="Cloud Security Foundations · Module 5", practice="Lab 5.1 · AWS KMS (75 min in class)", local="Local 08 starts in Week 16 · C5R1 Part 2 / C5R2 Part 1", due="Nothing to submit in Classroom this week · Local 08 due Mon 1 Mar, 23:59", concept=(
+    dict(n=15, title="KMS and data protection", aws="Cloud Security Foundations · Module 5", practice="Lab 5.1 · AWS KMS (75 min in class)", local="Local 08: homework from Tue 16 Feb · C5R1 Part 2 / C5R2 Part 1", due="Local 07 due Mon 15 Feb, 23:59 · Local 08 due Mon 1 Mar, 23:59", concept=(
         ("Key", "Make a key in AWS KMS. Choose who may manage it and who may use it."),
         ("Data", "Use the key for a file in S3 and for the disk of a server."),
         ("Record", "Find who used the key in CloudTrail. Then turn the key off and see what changes.")),
-        check="One file, two links: what happens when you open each one?", before="Open Module 5. Sign in to AWS Academy and check that Lab 5.1 opens.", during="Start Lab 5.1 as soon as you sit down. Write three short notes for each task.", after="Keep your notes for Local 08. Finish Lab 5.1 at home if you need more time."),
-    dict(n=16, title="Two kinds of keys: follow them", aws="Module 5 recap · no AWS lab this week", practice="Workshop · follow the keys", local="Local 08 · C5R1 Part 2 / C5R2 Part 1", due="Local 08 due Mon 1 Mar, 23:59", concept=(
-        ("Lock", "A data key locks the file."),
-        ("Protect", "The KMS key locks the data key. The KMS key stays inside AWS KMS."),
+        check="One file, two links: what happens when you open each one?", before="Open Module 5. Sign in to AWS Academy and check that Lab 5.1 opens.", during="Start Lab 5.1 as soon as you sit down. Write three short notes for each task.", after="Keep your notes for Local 08. Finish Lab 5.1 at home before you do Local 08. Homework starts on Tue 16 Feb: see page 7.",
+        flow_band="No class meeting for Weeks 16 and 17 · Next and last teaching class: Tue 23 Feb"),
+    dict(n=16, title="Two kinds of keys: follow them", aws="Module 5 recap · no AWS lab for Week 16", practice="Self-study · follow the keys with four paper cards", local="Local 08 · C5R1 Part 2 / C5R2 Part 1", due="No class meeting for Week 16 · Local 08 due Mon 1 Mar, 23:59", concept=(
+        ("Lock", "A data key (the working key) locks the file."),
+        ("Protect", "The KMS key (the main key) locks the data key. The KMS key stays inside AWS KMS."),
         ("Open later", "In our example, S3 asks KMS every time it opens the file.")),
-        check="Follow the keys: where is each one after every step?", before="Bring your Lab 5.1 notes. C5R1: check the last digit of your student ID.", during="Act out the key steps in groups of three. Then start your Part of Local 08.", after="Turn in Local 08 by Mon 1 Mar. New homework: Module 6, Lab 6.1 and Local 09."),
-    dict(n=17, title="Watch, count and alert", aws="Cloud Security Foundations · Module 6", practice="Lab 6.1 · CloudTrail and CloudWatch (about 75 min)", local="Local 09 · C5R1 Part 2 / C5R2 Part 1", due="No class this week · Local 09 due Mon 8 Mar, 23:59", concept=(
+        check="Follow the keys: where is each one after every step? The words are on page 4.", before="Open your Lab 5.1 notes and the Week 16 supplement slides. C5R1: check the last digit of your student ID.", during="Read pages 4–6. The card game on page 5 is practice: it is not graded. Then do your Part of Local 08.", after="Turn in Local 08 by Mon 1 Mar, 23:59. Week 17 homework runs at the same time.",
+        practice_label="At home", flow_section="HOMEWORK", flow_labels=("First", "Then", "Last"),
+        flow_band="Read this deck first. The supplement is harder to read. Use its slides 3 and 4 to check your cards.",
+        subtitle="AWS Academy is the main lesson. This short deck connects it to your homework.", flow_title="What to do at home"),
+    dict(n=17, title="Watch, count and alert", aws="Cloud Security Foundations · Module 6", practice="Lab 6.1 · CloudTrail and CloudWatch (about 75 min)", local="Local 09 · C5R1 Part 2 / C5R2 Part 1", due="No class meeting · homework from Tue 16 Feb · Local 09 due Mon 8 Mar, 23:59", concept=(
         ("Record", "CloudTrail writes down who did what, and when."),
         ("Match", "A rule or a filter looks for one kind of event."),
         ("Tell", "Amazon SNS sends an email, so a person can check what happened.")),
-        check="If CloudTrail only writes records, who tells you that something happened?", before="Read Module 6. Open Lab 6.1 and check that you can read your email.", during="Do Lab 6.1 step by step. Do each test in the lab and look for the alert.", after="Read the Local 09 README. Do your Part and turn in by Mon 8 Mar. No late work.",
-        practice_label="At home", flow_section="HOMEWORK", flow_labels=("First", "Then", "Last")),
-    dict(n=18, title="Check, fix, check again", aws="Cloud Security Foundations · Module 7", practice="Lab 7.1 · AWS Config and Lambda", local="Local 10 · C5R1 Part 2 / C5R2 Part 1", due="Last class · Local 10 due Mon 8 Mar, 23:59", concept=(
+        check="If CloudTrail only writes records, who tells you that something happened?", before="Read Module 6. Open Lab 6.1 and check that you can read your email.", during="Do Lab 6.1 step by step. Do each test and look for the alert. Try to finish before the class on Tue 23 Feb.", after="Read the Local 09 README. Do your Part and turn in by Mon 8 Mar. No late work.",
+        practice_label="At home", flow_section="HOMEWORK", flow_labels=("First", "Then", "Last"),
+        subtitle="AWS Academy is the main lesson. This short deck connects it to your homework.", flow_title="What to do at home"),
+    dict(n=18, title="Check, fix, check again", aws="Cloud Security Foundations · Module 7", practice="Lab 7.1 · AWS Config and Lambda", local="Local 10 · C5R1 Part 2 / C5R2 Part 1", due="Last teaching class · Mock exam on Tue 2 Mar · Local 10 due Mon 8 Mar, 23:59", concept=(
         ("Check", "AWS Config looks at a setting and compares it with a rule."),
         ("Fix", "A Lambda function can change the setting. Something must call the function."),
         ("Check again", "A person opens the setting again and reads it.")),
-        check="In Lab 7.1, what calls the Lambda function? Find that step in the lab.", before="Read Module 7. C5R1: start Docker on your computer before class.", during="Do Lab 7.1. Write down the inbound rules three times: at the start, after your change, and at the end.", after="Do your Part of Local 10. Turn in Local 09 and Local 10 by Mon 8 Mar. No late work."),
+        check="In Lab 7.1, what calls the Lambda function? Find that step in the lab.", before="Try to finish Module 6 and Lab 6.1 before this class. Read Module 7. C5R1: start Docker before class.", during="Do Lab 7.1. Write down the inbound rules three times: at the start, after your change, and at the end.", after="Do your Part of Local 10. Local 08: due Mon 1 Mar. Local 09 and Local 10: due Mon 8 Mar, no late work."),
 ]
 
 # Worksheet-specific topics that need explicit teaching before the local
@@ -421,6 +428,8 @@ WEEK14_PLAIN = (
 
 # Week 15: Lab 5.1 in three parts, what to write down, and how to read a failure.
 # This deck is public and Local 08 is not taught yet: no envelope-encryption answers here.
+# The last page is the homework briefing for Weeks 16 and 17 (no class meeting for either).
+# It has four rows, so that the mock exam on Tue 2 Mar is also on the page.
 WEEK15_PLAIN = (
     ('LAB 5.1', 'Seven tasks in three parts', (
         ('Tasks 1–4', 'A key and a file', 'Make the key. Upload a file to S3 with it. Try to open the file in two ways.'),
@@ -440,29 +449,42 @@ WEEK15_PLAIN = (
         ('Server does not start', 'Look at the key first', 'Is the key on or off now? Then read what the task wanted you to see.')),
      'Some tests in this lab should fail. Read the task before you change anything.',
      "TEACHER NOTE. In this lab a failure can be the expected result, so ask what the task wanted first. CloudTrail Event history starts with the filter Read-only = false, which hides GenerateDataKey and Decrypt events. Turning a key off does not stop a server that is already running with its disk attached; the effect shows when AWS needs the key again. Turn the key on again only when the task says so. Do not schedule key deletion unless the lab page asks for it."),
+    ('HOMEWORK', 'Two weeks of homework start on Tue 16 Feb', (
+        ('Week 16', 'Keys and Local 08', 'Read the Week 16 slides at home. Then do your Part of Local 08. Turn in by Mon 1 Mar, 23:59.'),
+        ('Week 17', 'Lab 6.1 and Local 09', 'Try to finish Module 6 and Lab 6.1 before the class on Tue 23 Feb. Then you can ask your questions in class. Local 09 closes on Mon 8 Mar, 23:59. No late work.'),
+        ('Tue 23 Feb', 'Next class', 'Week 16 and Week 17 have no class meeting. Tue 23 Feb is the next class. It is the last teaching class.'),
+        ('Tue 2 Mar', 'Mock exam', 'In the normal class time. Details will follow.')),
+     'Open the Week 16 and Week 17 posts in Classroom. Both are homework from Tue 16 Feb.',
+     "TEACHER NOTE. Use this page for the homework briefing at the end of the class. Week 16 and Week 17 have no class meeting: both are homework from Tue 16 Feb (schedule change of 1 Jan 2027). Lab 6.1 before Tue 23 Feb is an aim, not a deadline. For the key words, show page 4 of the Week 16 bridge. Do not teach the Local 08 answers. Tue 2 Mar is a mock exam in the normal class time; details will follow."),
 )
 
-# Week 16: words for the keys, a card activity, and how to check a sentence.
-# The full upload/read/key-state teaching is in the Week 16 workshop supplement.
+# Week 16 (homework, no class meeting): words for the keys, a card activity for one
+# student alone, and how to check a sentence. The full upload/read/key-state teaching
+# is in the Week 16 workshop supplement, which students read at home.
+# Students read the PDF, which has no speaker notes: every sentence a student needs
+# is on a slide. The card activity is practice and is not graded.
 WEEK16_PLAIN = (
     ('WORDS', 'Three things to keep apart', (
-        ('KMS key', 'The main key', 'It stays inside AWS KMS. You cannot download it. KMS uses it when S3 asks.'),
+        ('KMS key', 'The main key (old name: CMK)', 'It stays inside AWS KMS. You cannot download it. KMS uses it when S3 asks.'),
         ('Data key', 'The working key', 'It locks and opens the data. KMS makes it and sends it to S3.'),
         ('Locked data key', 'The same key, locked', 'A copy of the data key, locked with the KMS key. Only KMS can unlock it.')),
      'AWS pages say "plaintext data key" for the open one and "encrypted data key" for the locked one.',
-     "TEACHER NOTE. This is the KMS key used in Lab 5.1: symmetric, made in KMS. The worksheet also says customer master key (CMK). That is the old name for a KMS key."),
+     "HOMEWORK NOTE. This is the KMS key you made in Lab 5.1: symmetric, made in KMS. The worksheet also says customer master key (CMK). That is the old name for a KMS key."),
     ('PRACTICE', 'Follow the four cards', (
         ('Make', 'Four paper cards', 'File, Data key, Locked data key, KMS key. Turn the File card over when it is locked.'),
-        ('Play', 'Three roles', 'One student is S3, one is KMS and one is the storage. Pass the cards step by step.'),
-        ('Stop and ask', 'After every step', 'Who has each card now? Which card goes in the bin? Who can open the file?')),
-     'Play it twice: first an upload. Then someone opens the file one week later.',
-     "TEACHER NOTE. The steps are in the instructor class script and in supplement slides 3 and 4. Let groups try the upload first, then show supplement slide 3. Rule of the game: the KMS key card never leaves the KMS student."),
+        ('Set up', 'Three places', 'Write S3, KMS and Storage on three pieces of paper. The KMS key card never leaves KMS.'),
+        ('Play alone', 'Two plays', 'You are S3, KMS and Storage. Play an upload. Then play opening the file one week later. Check with supplement slides 3 and 4.'),
+        ('Stop and ask', 'After every step', 'Where is each card now? Which card do you throw away? Who can open the file?')),
+     'This is practice. It is not graded. For the second play you may need one more empty card.',
+     "HOMEWORK NOTE. You play all three roles yourself. Try the upload first without help. Then compare with supplement slide 3 and play it again. Do the same for opening the file later, with supplement slide 4. Rule of the game: the KMS key card never leaves KMS. For the second play you may need one more empty card. Think about why."),
     ('LOCAL 08', 'How to check a sentence', (
         ('Split', 'One idea at a time', 'A long sentence can hide a mistake. Cut it into short parts.'),
-        ('Ask', 'Which key? Who? When?', 'Which key is it about? Who has it? Is this an upload, or opening the file later?'),
-        ('Check', 'Find it in the AWS page', 'Look for the same step in the AWS page about SSE-KMS. Then decide.')),
-     'Try it: "At upload, KMS sends the KMS key to S3." Right or wrong? How do you know?',
-     "TEACHER NOTE. The practice sentence is not in the Local 08 worksheet. C5R1 uses this method on one passage; C5R2 uses it on their own answers. Do not go through the worksheet passages before the due date."),
+        ('Ask', 'Which key? Who? When?', 'Which key is it about? Who has it at this step? Is this an upload, or opening the file one week later?'),
+        ('Check', 'Find it in the AWS page', 'Open the AWS page about SSE-KMS. The link is in the Local 08 README, under References. Look for the same step. Then decide.'),
+        ('Your Part', 'Where to use this', 'C5R1: use this on your passage in Part 2a. C5R2: use it on your own answers. Part 2c is a spoken question: you do not write an answer.'),
+        ('Need help?', 'Ask your teacher', 'Write a private comment in Classroom. Or ask in the class on Tue 23 Feb.')),
+     'Try it: "At upload, KMS sends the KMS key to S3." Right or wrong? Check with page 4 of this deck.',
+     "HOMEWORK NOTE. The practice sentence is not in the Local 08 worksheet. C5R1: use this method on your passage in Part 2a. C5R2: use it on your own answers before you turn in. Write in your own words. Part 2c is a spoken question: you do not write an answer."),
 )
 
 
@@ -483,20 +505,22 @@ WEEK17_PLAIN = (
         ('Email', 'Did you confirm?', 'AWS sends you a confirmation email. Click the link in it. Before that, no alert can arrive.'),
         ('Order', 'Filter first, test second', 'A metric filter counts only new events. Do the lab test again after the filter is ready.'),
         ('Time', 'Did you wait?', 'Logs need about 5 minutes, sometimes more. An alarm sends email only when its state changes.')),
-     'Still no alert? Ask in a private comment, or bring a screenshot to class on Tue 2 Mar.',
+     'Still no alert? Ask in a private comment, or bring a screenshot to class on Tue 23 Feb.',
      "HOMEWORK NOTE. CloudTrail logging must be on. Times are from the AWS documentation (about 5 minutes on average, not guaranteed). Follow the lab page in AWS Academy if it says something different. Hide keys, passwords and account numbers in screenshots."),
     ('LOCAL 09', 'Do only the Part for your room', (
         ('C5R2', 'Part 1 · writing', 'Answer questions 1–5 in your own words. 2–4 sentences each. You do not need Docker.'),
         ('C5R1', 'Part 2 · Docker', 'Follow the README steps 0–6. Copy your commands and the results. Then answer 2b in your own words.'),
         ('Everyone', 'Answer Sheet', 'Write in your Local09 Answer Sheet. Thai or English is fine. Say if you used AI.')),
-     'C5R1: start Docker before Tue 2 Mar. If it does not work, you can still ask in class.',
+     'C5R1: start Docker before Tue 23 Feb. If it does not work, you can still ask in class.',
      "HOMEWORK NOTE. The FLAG value is the same for everyone and gives no points. Your commands, results and explanation are what count."),
-    ('DATES', 'Three dates to remember', (
-        ('Mon 1 Mar', 'Local 08', 'Turn in by 23:59.'),
-        ('Tue 2 Mar', 'Last class', 'We do Lab 7.1. Finish Module 8 by this date.'),
+    ('DATES', 'Five dates to remember', (
+        ('Tue 16 Feb', 'Homework starts', 'Week 16: KMS key ideas, Local 08. Week 17: Module 6, Lab 6.1, Local 09. There is no class meeting for these two weeks.'),
+        ('Tue 23 Feb', 'Last teaching class', 'We do Lab 7.1. Try to finish Module 6 and Lab 6.1 before this class. Then you can ask your questions in class.'),
+        ('Mon 1 Mar', 'Local 08 is due', 'Turn in by 23:59.'),
+        ('Tue 2 Mar', 'Mock exam', 'In the normal class time. A separate task for the same date: finish all Security Foundations modules and labs.'),
         ('Mon 8 Mar', 'Three things are due', 'Local 09 and Local 10 close at 23:59. No late work. Finish the Course Assessment in AWS Academy too.')),
-     'See a different date in AWS Academy? Tell your teacher early.',
-     "HOMEWORK NOTE. Local 10 starts in the last class. AWS Academy work is turned in inside AWS Academy, not in Classroom."),
+     'Details of the mock exam will follow. See a different date in AWS Academy? Tell your teacher early.',
+     "HOMEWORK NOTE. Local 10 starts in the last teaching class, on Tue 23 Feb. AWS Academy work is turned in inside AWS Academy, not in Classroom. The mock exam on Tue 2 Mar is in the normal class time. Details will follow."),
 )
 
 
@@ -525,12 +549,13 @@ WEEK18_PLAIN = (
         ('Everyone', 'Answer Sheet', 'Write in your Local10 Answer Sheet. Thai or English is fine. Say if you used AI.')),
      'About 45–60 minutes at home. Your own words count, not perfect English.',
      "HOMEWORK NOTE. The FLAG value is the same for everyone and gives no points. Your commands, results and explanation are what count. The local lab is a small model: it does not use AWS Config, Lambda or a real security group."),
-    ('FINISH', 'Before you leave this course', (
-        ('AWS Academy', 'Is everything done?', 'Check your Knowledge Checks and labs. The Course Assessment is due Mon 8 Mar, 23:59.'),
-        ('Classroom', 'Local 09 and Local 10', 'Both close on Mon 8 Mar at 23:59. Check that you see "Turned in". No late work.'),
+    ('FINISH', 'Before the course ends', (
+        ('AWS Academy', 'Is everything done?', 'Check your Knowledge Checks and labs. Finish all modules and labs by Tue 2 Mar. The Course Assessment is due Mon 8 Mar, 23:59.'),
+        ('Classroom', 'Local 08, 09 and 10', 'Local 08 is due on Mon 1 Mar at 23:59. Local 09 and Local 10 close on Mon 8 Mar at 23:59, with no late work. Check that you see "Turned in".'),
+        ('Tue 2 Mar', 'Mock exam', 'In the normal class time. Details will follow.'),
         ('Your ideas', 'Tell your teacher', 'One thing that helped you. One thing to change for the next group.')),
      'A missing score, or a problem? Write a private comment before Mon 8 Mar, 23:59. Thank you!',
-     "TEACHER NOTE. Use the Course Assessment date in Classroom. Ask for the feedback in the last five minutes."),
+     "TEACHER NOTE. This is the last teaching class. Tue 2 Mar is a mock exam in the normal class time: say only that details will follow. Use the Course Assessment date in Classroom. Ask for the feedback in the last five minutes. Local 08 is still open, so do not show its answers today."),
 )
 
 
@@ -593,6 +618,21 @@ def band(slide, message):
     text(slide, message, .83, 6.36, 11.65, .4, 16, WHITE, True)
 
 
+def rows(slide, items, top=1.86, bottom=6.14, gap=.09):
+    """Stacked rows for a page with four or five items (dates, closing checks)."""
+    count = len(items)
+    h = min(1.0, (bottom - top - gap * (count - 1)) / count)
+    pad = (h - .6) / 2
+    for i, (kicker, headline, body) in enumerate(items):
+        y = top + i * (h + gap)
+        accent = ORANGE if i % 2 else BLUE
+        rect(slide, .58, y, 12.16, h)
+        rect(slide, .58, y, .09, h, accent, accent, 0)
+        text(slide, kicker.upper(), .9, y + pad, 3.55, .24, 14, accent, True)
+        text(slide, headline, .9, y + pad + .28, 3.55, .32, 20, NAVY, True)
+        text(slide, body, 4.65, y + .06, 7.85, h - .12, 17, GREY)
+
+
 def notes(slide, week):
     try:
         slide.notes_slide.notes_text_frame.text = (
@@ -611,7 +651,7 @@ def build_week(week):
     number = week["n"]
 
     slide = base(prs, week, "COURSE BRIDGE", week["title"], 1)
-    text(slide, "AWS Academy is the main lesson. This short deck connects it to our class work.", .58, 1.7, 11.9, .35, 19, GREY)
+    text(slide, week.get("subtitle", "AWS Academy is the main lesson. This short deck connects it to our class work."), .58, 1.7, 11.9, .35, 19, GREY)
     card(slide, .58, 3.78, "Primary", "AWS Academy", week["aws"])
     card(slide, 4.77, 3.78, week.get("practice_label", "In class"), "Practice", week["practice"], ORANGE)
     card(slide, 8.96, 3.78, "Course work", "Local task", week["local"])
@@ -624,13 +664,13 @@ def build_week(week):
     band(slide, week["check"])
     notes(slide, week)
 
-    slide = base(prs, week, week.get("flow_section", "CLASS FLOW"), "What to do this week", 3)
+    slide = base(prs, week, week.get("flow_section", "CLASS FLOW"), week.get("flow_title", "What to do this week"), 3)
     labels = week.get("flow_labels", ("Before class", "In class", "After class"))
     for i, (kicker, headline, body) in enumerate(((labels[0], "Prepare", week["before"]),
                                                   (labels[1], "Work", week["during"]),
                                                   (labels[2], "Record", week["after"]))):
         card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
-    band(slide, "AWS work stays in AWS Academy · Local work stays in Classroom")
+    band(slide, week.get("flow_band", "AWS work stays in AWS Academy · Local work stays in Classroom"))
     notes(slide, week)
 
     if supplement := SUPPLEMENTS.get(number):
@@ -708,8 +748,11 @@ def build_week(week):
     if number in (12, 13, 14, 15, 16, 17, 18):
         for section, title, cards, message, note in {12: WEEK12_PLAIN, 13: WEEK13_PLAIN, 14: WEEK14_PLAIN, 15: WEEK15_PLAIN, 16: WEEK16_PLAIN, 17: WEEK17_PLAIN, 18: WEEK18_PLAIN}[number]:
             slide = base(prs, week, section, title, len(prs.slides) + 1)
-            for i, (kicker, headline, body) in enumerate(cards):
-                card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
+            if len(cards) > 3:
+                rows(slide, cards)
+            else:
+                for i, (kicker, headline, body) in enumerate(cards):
+                    card(slide, .58 + i * 4.19, 3.78, kicker, headline, body, ORANGE if i == 1 else BLUE)
             band(slide, message)
             slide.notes_slide.notes_text_frame.text = note
 
