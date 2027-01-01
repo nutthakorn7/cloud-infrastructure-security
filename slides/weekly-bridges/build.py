@@ -435,8 +435,8 @@ WEEK15_PLAIN = (
         ('Tasks 1–4', 'A key and a file', 'Make the key. Upload a file to S3 with it. Try to open the file in two ways.'),
         ('Task 5', 'The record', 'Open CloudTrail. Find an event that shows your key was used.'),
         ('Tasks 6–7', 'A key and a server', 'Give a server an encrypted copy of its disk. Then turn the key off and see what happens.')),
-     'AWS plans 90 minutes for this lab. We have 75. Start it when you sit down.',
-     "TEACHER NOTE. Task names follow the lab page in the AWS Module 5 deck (7 tasks, 90 minutes). The LMS steps are the authority. Suggested pace from the start of class: tasks 1-4 done by 0:40, task 5 by 0:50, task 6 by 1:10, task 7 by 1:25."),
+     'This lab takes about 75 minutes. That is all our lab time. Start it when you sit down.',
+     "TEACHER NOTE. Task names follow the lab page in the AWS Module 5 deck (7 tasks). The lab page in AWS Academy says about 75 minutes. The LMS steps are the authority. Suggested pace from the start of class: tasks 1-4 done by 0:40, task 5 by 0:50, task 6 by 1:10, task 7 by 1:25."),
     ('LAB 5.1', 'Three notes for every task', (
         ('Action', 'What did you do?', 'For example: uploaded a file, opened a link, or started a server.'),
         ('Key', 'Was the key on or off?', 'Write Enabled or Disabled. In Task 7, write what you see before and after.'),
