@@ -8,7 +8,7 @@ detailed teaching plan offline. AWS Academy material is not copied here.
 | Course | Cloud Infrastructure and Security (02005097) |
 | Lab folder | [`labs/lesson14-config-lambda-remediation`](../../labs/lesson14-config-lambda-remediation/) |
 | First, in AWS Academy | Cloud Security Foundations Module 7 and Lab 7.1, *Remediating an Incident by Using AWS Config and Lambda* |
-| When | Week 18, the last class (Tue 2 Mar 2027). Do Local 10 after this class |
+| When | Week 18, the last teaching class (Tue 23 Feb 2027). Do Local 10 after this class. Tue 2 Mar 2027 is a mock exam in the normal class time; details will follow |
 | Time for the local work | 45–60 minutes |
 | Rooms | C5R1 does Part 2 · C5R2 does Part 1 |
 | Points | 6 (Technical 5 / Interdisciplinary 1), out of the 60 Local points |

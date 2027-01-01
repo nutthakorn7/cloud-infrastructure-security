@@ -52,12 +52,13 @@ const decks = [
     ]
   },
   {
-    n:16, title:'SSE-KMS envelope encryption', subtitle:'Local 08 · 45–60 minute conceptual add-on after AWS Lab 5.1',
+    // Week 16 has no class meeting (schedule change of 1 Jan 2027): students read this deck at home.
+    n:16, kicker:'SELF-STUDY', title:'SSE-KMS envelope encryption', subtitle:'Local 08 · 45–60 minute conceptual add-on after AWS Lab 5.1',
     source:'labs/lesson11-kms-envelope-encryption/worksheet.md; docs/lesson-plans/lesson11-kms-envelope-encryption.md; https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html; https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html',
     slides:[
       {k:'START',t:'Trace the key, not just the object',kind:'cards',cards:[
         ['Baseline','AWS Lab 5.1','Observe S3 encryption with KMS and relevant KMS events.'],
-        ['Today','Envelope flow','Separate the KMS key, plaintext data key and encrypted data key.'],
+        ['At home','Envelope flow','Separate the KMS key, plaintext data key and encrypted data key.'],
         ['Question','Later read','What must still be available to decrypt an old object?']],
        band:'Scenario: per-object SSE-KMS without S3 Bucket Keys.'},
       {k:'UPLOAD',t:'Two copies of a data key',kind:'flow',steps:[
@@ -138,7 +139,7 @@ function render(slide,s){
 }
 async function build(deck){
   const pres=Presentation.create({slideSize:{width:1280,height:720}});
-  let slide=pres.slides.add();chrome(slide,deck,'WORKSHOP',deck.title,1);
+  let slide=pres.slides.add();chrome(slide,deck,deck.kicker??'WORKSHOP',deck.title,1);
   txt(slide,deck.subtitle,56,173,1135,52,23,C.grey);
   card(slide,56,250,568,290,'Primary lesson','AWS Academy',deck.n===14?'Cloud Security Foundations Module 4 · VPC security controls':'Cloud Security Foundations Module 5 · Protecting data',C.blue);
   card(slide,656,250,568,290,'Course add-on',`Local ${deck.n===14?'07':'08'}`,deck.n===14?'Trace subnet rules, return traffic and the NAT route.':'Trace upload, read and KMS key-state effects.',C.orange);

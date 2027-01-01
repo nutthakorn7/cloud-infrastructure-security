@@ -13,7 +13,7 @@ research design, structurally different course (see below).
 > of this assessment change is recorded in [course-plan.md](course-plan.md).
 
 > ⚠️ **This repo never contains AWS Academy's official material.** The underlying curriculum
-> (Cloud Foundations, Cloud Security Foundations, all Learner Lab instructions) is Shinya's own
+> (Cloud Foundations, Cloud Security Foundations, all guided lab instructions) is Shinya's own
 > AWS Academy Educator deployment and is explicitly licensed — *"may not be reproduced or
 > redistributed... without prior written permission from Amazon Web Services, Inc."* (confirmed
 > from the source material itself). Everything in this repo is an **original assessment layer**
@@ -37,9 +37,9 @@ fork** on GitHub and then run `git pull` in your local copy; do not make a new f
 week. Public Docker labs require no personal `.env`. Their `FLAG{…}` responses are shared demo
 markers. Grading uses the request/response evidence, explanation, and viva in the Classroom task.
 
-**Base requirements:** Docker Desktop, Git. The AWS-side hands-on labs themselves run in AWS
-Academy's own Learner Lab sandboxes (separate from this repo, provided through Classroom) — this
-repo only holds the assessment layer we control.
+**Base requirements:** Docker Desktop, Git. The AWS hands-on labs are guided labs inside your AWS
+Academy courses (Cloud Foundations, then Cloud Security Foundations). They are separate from this
+repo and are provided through Classroom. This repo only holds the assessment layer we control.
 
 ## Course at a glance
 
@@ -51,11 +51,11 @@ Full topic map, block assignment, and design rationale: [course-plan.md](course-
 | 4 | EC2 / Lambda / Elastic Beanstalk (SSRF → instance-role credential theft) | Hybrid | 1 | ✅ built |
 | 5 | S3 static website hosting; Lambda + SNS (public-write bucket policy) | Lab | 1 | ✅ built |
 | 6 | Load balancing & auto-scaling (Denial-of-Wallet) | Hybrid | 1 | ✅ built |
-| 7 | IAM policy evaluation (wildcard-principal privilege escalation) | **Lab** | 1 | ✅ built |
+| 7 | IAM policy evaluation (wildcard-principal privilege escalation) | **Lab** | 2 | ✅ built |
 | 7b | CloudTrail/CloudWatch monitoring (wrong aggregation key) | Hybrid | 2 | ✅ built |
 | 10 | VPC networking (NACL rule-ordering) | Hybrid | 2 | ✅ built |
 | 11 | KMS envelope encryption (Audit-the-AI) | **Conceptual** | 2 | ✅ built |
-| 13 | S3 versioning / lifecycle / cross-region replication (Audit-the-AI) | Conceptual | 2 | ✅ built |
+| 13 | S3 versioning / lifecycle / cross-region replication (Audit-the-AI) | Conceptual | 1 | ✅ built |
 | 14 | Config + Lambda auto-remediation (inverted allowlist logic) | Hybrid | 2 | ✅ built |
 | 15 | Reflection (existing AWS-graded mock exams) | — | — | n/a |
 
